@@ -1,0 +1,80 @@
+version: '3'
+
+tasks:
+  default:
+    desc: 명령 목록 출력
+    silent: true
+    cmds:
+      - task --list --sort none
+
+  install:
+    desc: 의존성 설치 (package-lock.json이 바뀌었을 때만)
+    run: once # check가 여러 작업을 동시에 돌려도 설치는 한 번만
+    sources:
+      - package.json
+      - package-lock.json
+    generates:
+      - node_modules/.package-lock.json
+    cmds:
+      - npm install
+
+  dev:
+    desc: '개발 서버 실행 (예: task dev -- --port 5199)'
+    deps: [install]
+    cmds:
+      - npm run dev -- {{.CLI_ARGS}}
+
+  build:
+    desc: dist/ 로 빌드
+    deps: [install]
+    cmds:
+      - npm run build
+
+  preview:
+    desc: 빌드한 결과를 로컬에서 확인
+    deps: [build]
+    cmds:
+      - npm run preview -- {{.CLI_ARGS}}
+
+  test:
+    desc: 지형·건물·저장 단위 테스트
+    deps: [install]
+    cmds:
+      - npm test
+
+  e2e:
+    desc: '빌드본을 실제 마우스로 조작하는 검사 (예: task e2e -- 산책)'
+    deps: [install]
+    cmds:
+      - npm run e2e -- {{.CLI_ARGS}}
+
+  perf:
+    desc: 기본 섬의 프레임 시간 측정
+    deps: [install]
+    cmds:
+      - npm run perf
+
+  check:
+    desc: 모든 검사 (자산·빌드·단위는 동시에, e2e와 성능은 차례로)
+    deps: [check:assets, build, test]
+    cmds:
+      - task: e2e
+      - task: perf
+
+  check:assets:
+    desc: 모델·텍스처가 원본과 맞는지 검사 (sculta 필요)
+    deps: [install]
+    cmds:
+      - npm run check:assets
+
+  models:
+    desc: sculta로 모델 전체를 다시 빌드
+    deps: [install]
+    cmds:
+      - npm run models
+
+  textures:
+    desc: 없는 텍스처만 Draw Things로 생성하고 후처리 (localhost:7860 실행 필요)
+    deps: [install]
+    cmds:
+      - npm run textures

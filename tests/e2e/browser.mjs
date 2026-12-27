@@ -15,6 +15,8 @@ export function hands(p) {
     game: (fn, arg) => p.evaluate(([f, a]) => (0, eval)(`(${f})`)(window.doran, a), [fn.toString(), arg]),
     at: (x, z, up = 0) => T.game(({ game: g }, [x, z, up]) => { const y = Math.max(g.field.H(x, z), g.field.waterY(x, z) ?? -9) + up, v = g.cam.position.clone().set(x, y, z).project(g.cam); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight]; }, [x, z, up]),
     view: async v => { await T.game(({ game: g }, v) => { Object.assign(g.goal, v); Object.assign(g.view, g.goal); g.view.y = g.goal.y = Math.max(.4, g.field.H(g.goal.x, g.goal.z) * .7); }, v); await T.frames(3); },
+    /** 조건이 될 때까지 기다린다. 느린 컴퓨터에서도 같은 결과가 나오게 고정 시간 대신 쓴다 */
+    until: async (fn, msg, ms = 15000) => { const t = Date.now(); while (!await T.game(fn)) { check(Date.now() - t < ms, msg); await p.waitForTimeout(100); } },
     frames: n => p.evaluate(n => new Promise(r => { const f = () => (n-- ? requestAnimationFrame(f) : r()); f(); }), n),
     tool: async (id, kind) => { await p.click(`[data-tool="${id}"]`); if (kind) { const b = p.locator(`.item[data-kind="${kind}"]`); await b.scrollIntoViewIfNeeded(); await b.click(); } },
     click: async (x, z, up) => { const q = await T.at(x, z, up); check(await p.evaluate(([x, y]) => document.elementFromPoint(x, y)?.id === 'view', q), `(${x}, ${z})가 단추에 가려 있음`); await p.mouse.move(...q); await p.mouse.down(); await T.frames(1); await p.mouse.up(); await T.frames(1); },
