@@ -9,19 +9,25 @@ const S = 512, wrap = i => (i + S) % S;
 const FLAT = { dancheong: 0, ondol: .5, paving: .7, fieldstone: .7, shingle: .7 };
 
 async function tile(name) {
-  const src = sharp(`${DIR}/raw/${name}.png`).removeAlpha().resize(S, S);
+  // 생성 이미지의 테두리 효과를 피하려고 안쪽 88%만 쓴다
+  const cut = sharp(`${DIR}/raw/${name}.png`).removeAlpha(), W = (await cut.metadata()).width, c0 = Math.round(W * .06);
+  const src = sharp(await cut.extract({ left: c0, top: c0, width: W - c0 * 2, height: W - c0 * 2 }).resize(S, S).png().toBuffer());
   const a = await src.clone().raw().toBuffer(), low = await src.clone().blur(60).raw().toBuffer(), n = S * S, mean = [0, 0, 0];
   for (let i = 0; i < n * 3; i++) mean[i % 3] += a[i] / n;
   const k = FLAT[name] ?? 1, f = new Float32Array(n * 3);
   for (let i = 0; i < n * 3; i++) f[i] = a[i] + (mean[i % 3] - low[i]) * k;
-  // 가장자리는 반 칸 밀린 사본으로 덮는다. 경계는 밝기로 흔들어 뭉개짐을 줄인다
-  const o = Buffer.alloc(n * 3), h = new Float32Array(n);
-  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
-    const i = (y * S + x) * 3, j = (wrap(y + S / 2) * S + wrap(x + S / 2)) * 3, e = Math.min(x, y, S - 1 - x, S - 1 - y) / S;
-    let w = (e - .06) / .09 + (f[i] + f[i + 1] - f[j] - f[j + 1]) / 500 * (e > .02 ? 1 : 0); w = Math.max(0, Math.min(1, w)); w = w * w * (3 - 2 * w);
-    if (e < .012) w = 0;
-    let s = 0; for (let c = 0; c < 3; c++) { const v = Math.max(0, Math.min(255, f[i + c] * w + f[j + c] * (1 - w))); o[i + c] = v; s += v; } h[y * S + x] = s / 765;
-  }
+  // 가로·세로를 따로, 반 칸 밀린 사본으로 가장자리를 덮는다. 경계는 밝기 차이로 흔들어 뭉개짐을 줄인다
+  const blend = (f, ax) => {
+    const o = new Float32Array(n * 3);
+    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+      const i = (y * S + x) * 3, j = ax ? (wrap(y + S / 2) * S + x) * 3 : (y * S + wrap(x + S / 2)) * 3, q = ax ? y : x, e = Math.min(q, S - 1 - q) / S;
+      let w = Math.max(0, Math.min(1, (e - .05) / .07 + (f[i] + f[i + 1] - f[j] - f[j + 1]) / 260)); w = e < .012 ? 0 : e > .3 ? 1 : w * w * (3 - 2 * w);
+      for (let c = 0; c < 3; c++) o[i + c] = f[i + c] * w + f[j + c] * (1 - w);
+    }
+    return o;
+  };
+  const g = blend(blend(f, 0), 1), o = Buffer.from(Uint8Array.from(g, v => Math.max(0, Math.min(255, v)))), h = new Float32Array(n);
+  for (let i = 0; i < n; i++) h[i] = (o[i * 3] + o[i * 3 + 1] + o[i * 3 + 2]) / 765;
   const nm = Buffer.alloc(n * 3), m = [0, 0, 0], H = (x, y) => h[wrap(y) * S + wrap(x)];
   for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
     const dx = (H(x - 1, y) - H(x + 1, y)) * 3.2, dy = (H(x, y + 1) - H(x, y - 1)) * 3.2, l = Math.hypot(dx, dy, 1), i = (y * S + x) * 3;

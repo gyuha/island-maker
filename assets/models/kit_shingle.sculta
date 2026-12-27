@@ -1,0 +1,2 @@
+# 너와 한 장 (경사 위 = +y)
+board = box(0.30,0.56,0.035) | deform("noise",amount=0.008,scale=5,seed=2) | mat("wood",color=(0.48,0.40,0.32))

@@ -78,5 +78,125 @@
     "steps": 8,
     "size": 768,
     "sha256": "8e369b0b9f44828bf6b376cf462d2f0a034ec6aa80e799a288e168f71ab6c1d8"
+  },
+  "grass": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Seamless texture map filling the entire frame edge to edge, flat orthographic view straight on, even diffuse light, no cast shadows, no perspective, no border, no text, stylized hand-painted 3D game texture with rich warm painterly detail and visible brush strokes. Lush short meadow grass seen directly from above, many tiny overlapping blades, fresh spring green with yellow-green and darker green variation, tiny clovers.",
+    "seed": 644160,
+    "steps": 8,
+    "size": 768,
+    "sha256": "24f4b8c185df76f34f4777fc1156d6d616dcd8894dc953673fcae124edade04e"
+  },
+  "sand": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Seamless texture map filling the entire frame edge to edge, flat orthographic view straight on, even diffuse light, no cast shadows, no perspective, no border, no text, stylized hand-painted 3D game texture with rich warm painterly detail and visible brush strokes. Fine pale beige beach sand seen directly from above, gentle wind ripples, tiny shell fragments and small pebbles scattered.",
+    "seed": 8926059,
+    "steps": 8,
+    "size": 768,
+    "sha256": "aefcc99e9566ba202decd0af420c23bbd43e9200a57a2c5bd2c20d9a87edfd41"
+  },
+  "soil": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Seamless texture map filling the entire frame edge to edge, flat orthographic view straight on, even diffuse light, no cast shadows, no perspective, no border, no text, stylized hand-painted 3D game texture with rich warm painterly detail and visible brush strokes. Packed dirt village footpath seen directly from above, warm brown earth, small pebbles, faint footprints and cracks.",
+    "seed": 13593757,
+    "steps": 8,
+    "size": 768,
+    "sha256": "b78598767ef98ba31833de4b6a8c33e4cbf16f6978c5fb251624bee846262563"
+  },
+  "paving": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Seamless texture map filling the entire frame edge to edge, flat orthographic view straight on, even diffuse light, no cast shadows, no perspective, no border, no text, stylized hand-painted 3D game texture with rich warm painterly detail and visible brush strokes. Korean palace courtyard paving seen directly from above, irregular flat granite slabs (bakseok) of varied polygon shapes, light grey and beige, thin grass and dirt in the gaps.",
+    "seed": 12637767,
+    "steps": 8,
+    "size": 768,
+    "sha256": "ca236e4c75329469fcdcea709b83379c4e2f265f8be213d86a6e0cd495fab83e"
+  },
+  "dancheong": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Seamless texture map filling the entire frame edge to edge, flat orthographic view straight on, even diffuse light, no cast shadows, no perspective, no border, no text, stylized hand-painted 3D game texture with rich warm painterly detail and visible brush strokes. Korean temple dancheong painted pattern band, repeating lotus flowers and layered color stripes in jade green, vermilion red, cobalt blue, white and ochre yellow, symmetrical ornamental geometric pattern.",
+    "seed": 877086,
+    "steps": 8,
+    "size": 768,
+    "sha256": "f146e444c9d8ac90b4654097b93e4a78d1f7506c9024436ef26e4b0d4a3582b8"
+  },
+  "hanji": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Seamless texture map filling the entire frame edge to edge, flat orthographic view straight on, even diffuse light, no cast shadows, no perspective, no border, no text, stylized hand-painted 3D game texture with rich warm painterly detail and visible brush strokes. Warm white Korean hanji mulberry paper, long tangled fibers visible, soft cream tone, slightly translucent.",
+    "seed": 14568657,
+    "steps": 8,
+    "size": 768,
+    "sha256": "a21e4533839f75e3075bcf1151d5c8fe648bd85dd4fdee5b4f76a0969c6809bc"
+  },
+  "onggi": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Seamless texture map filling the entire frame edge to edge, flat orthographic view straight on, even diffuse light, no cast shadows, no perspective, no border, no text, stylized hand-painted 3D game texture with rich warm painterly detail and visible brush strokes. Glazed dark brown Korean onggi earthenware surface, glossy ash glaze with vertical drips, reddish brown and black mottling, finger swipe marks.",
+    "seed": 2708693,
+    "steps": 8,
+    "size": 768,
+    "sha256": "8f9eee4035c4b9713faa5531d1d81c02551a5c9b5458ebcf783795676baaa139"
+  },
+  "bark": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Seamless texture map filling the entire frame edge to edge, flat orthographic view straight on, even diffuse light, no cast shadows, no perspective, no border, no text, stylized hand-painted 3D game texture with rich warm painterly detail and visible brush strokes. Korean red pine tree bark, thick plated scales with deep vertical cracks, reddish orange-brown and dark grey.",
+    "seed": 3393218,
+    "steps": 8,
+    "size": 768,
+    "sha256": "62c197f59830338e0fd41c8e25586445b86e637191432d7cbebabcb68db9d49f"
+  },
+  "ondol": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Seamless texture map filling the entire frame edge to edge, flat orthographic view straight on, even diffuse light, no cast shadows, no perspective, no border, no text, stylized hand-painted 3D game texture with rich warm painterly detail and visible brush strokes. Traditional Korean ondol floor covered with oiled yellow hanji paper, large square sheets with overlapping seams, warm amber glossy surface.",
+    "seed": 4882167,
+    "steps": 8,
+    "size": 768,
+    "sha256": "c56bf7ee395998221bf123797642e4ea4163044f1eb7f3ed3563d3b05f87a6a7"
+  },
+  "leaf_broad": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Isolated on a completely flat solid pure blue #0000FF background, no shadow, no text, centered, filling most of the frame, stylized hand-painted 3D game foliage sprite, crisp edges. A dense clump of many small fresh green oval tree leaves on thin twigs, round cluster.",
+    "seed": 13412278,
+    "steps": 8,
+    "size": 768,
+    "sha256": "43904d9f9a85b94458eeaa409474dc0b00cd5bafd6071c4209c6b55a31c42c25"
+  },
+  "leaf_pine": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Isolated on a completely flat solid pure blue #0000FF background, no shadow, no text, centered, filling most of the frame, stylized hand-painted 3D game foliage sprite, crisp edges. A dense clump of Korean red pine needles, long dark green needle tufts radiating from twigs, flat horizontal cluster.",
+    "seed": 8815567,
+    "steps": 8,
+    "size": 768,
+    "sha256": "bd89db62c10657866437edf6027767b9afb815c6ec9828c8fdc7dc85f2412241"
+  },
+  "leaf_blossom": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Isolated on a completely flat solid pure blue #0000FF background, no shadow, no text, centered, filling most of the frame, stylized hand-painted 3D game foliage sprite, crisp edges. A dense clump of pale pink cherry blossoms with a few buds on thin dark twigs, round cluster.",
+    "seed": 6851474,
+    "steps": 8,
+    "size": 768,
+    "sha256": "deeca3d1ace2cf78a5019e16715c18086cc0ef2580601aa7d233c8e623a8a16b"
+  },
+  "leaf_maple": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Isolated on a completely flat solid pure blue #0000FF background, no shadow, no text, centered, filling most of the frame, stylized hand-painted 3D game foliage sprite, crisp edges. A dense clump of vivid red Korean maple leaves with pointed seven lobes on thin twigs, round cluster.",
+    "seed": 8376447,
+    "steps": 8,
+    "size": 768,
+    "sha256": "64062eef1bb311f9bbc8d9021407b5baf038f9efcb507fb4a8be912670f5ad90"
+  },
+  "leaf_ginkgo": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Isolated on a completely flat solid pure blue #0000FF background, no shadow, no text, centered, filling most of the frame, stylized hand-painted 3D game foliage sprite, crisp edges. A dense clump of bright golden yellow fan-shaped ginkgo leaves on thin twigs, round cluster.",
+    "seed": 2782788,
+    "steps": 8,
+    "size": 768,
+    "sha256": "96778204ae6133cf17efa3de602b15907a7e0a1a6bc85bdab0fe083b9d1a47f0"
+  },
+  "leaf_willow": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Isolated on a completely flat solid pure blue #0000FF background, no shadow, no text, centered, filling most of the frame, stylized hand-painted 3D game foliage sprite, crisp edges. Many long thin drooping weeping willow branches hanging straight down with narrow light green leaves.",
+    "seed": 16729982,
+    "steps": 8,
+    "size": 768,
+    "sha256": "5b545755f092f197c397b0fbaadca5a78578d0e5e896c12848479acd83f28eb1"
   }
 }

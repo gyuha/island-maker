@@ -1,0 +1,7 @@
+# 반닫이와 이불
+body = box(0.95,0.45,0.72,at=(0,0,0.42)) | mat("wood",color=(0.46,0.25,0.14))
+legs = add([box(0.09,0.40,0.10,at=(x,0,0.05)) for x in [-0.40,0.40]]) | mat("wood",color=(0.34,0.19,0.11))
+metal = add([box(0.07,0.02,0.16,at=(x,-0.23,0.66)) for x in [-0.30,0.30]] + [cyl(0.075,0.02,segs=16,axis="y",at=(0,-0.23,0.62))] + [box(0.10,0.02,0.10,at=(x,-0.226,z)) for x in [-0.42,0.42] for z in [0.13,0.72]]) | mat("bronze",color=(0.72,0.56,0.28),metallic=0.6)
+quilts = union([box(0.80,0.40,0.12,at=(0,0,0.845)) | bevel(all,0.045,segs=2)]) | mat("cloth",color=(0.86,0.36,0.40)) | smooth(50)
+quilts2 = union([box(0.78,0.38,0.12,at=(0,0,0.965)) | bevel(all,0.045,segs=2)]) | mat("cloth",color=(0.36,0.56,0.74)) | smooth(50)
+quilts3 = union([box(0.76,0.38,0.11,at=(0,0,1.08)) | bevel(all,0.045,segs=2)]) | mat("cloth",color=(0.97,0.86,0.52)) | smooth(50)
