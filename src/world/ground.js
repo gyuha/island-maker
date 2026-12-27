@@ -95,7 +95,7 @@ export class Ground {
       vBegin: `vB=bend;vH=fract(inst.w*7.31);{float sc=fract(inst.w)*.6+.62;float a=inst.w*13.7;mat2 r=mat2(cos(a),-sin(a),sin(a),cos(a));vec4 mk=texture2D(uMask,inst.xz/${(HALF * 2).toFixed(1)}+.5);sc*=1.-smoothstep(.12,.42,max(max(mk.r,mk.g),mk.b));sc*=mix(1.,.42,uSeasonB.w);
         transformed.xz=r*transformed.xz;transformed*=sc;float w=texture2D(uNoise,inst.xz*.03+uTime*.045*vec2(1.,.4)).r-.42;transformed.xz+=vec2(1.,.45)*w*bend*bend*.34*uWind*sc;
         for(int i=0;i<4;i++){vec2 d=inst.xz-uPush[i].xy;float k=1.-smoothstep(0.,uPush[i].z,length(d));transformed.xz+=normalize(d+.001)*k*bend*.22;transformed.y*=1.-k*.65;}transformed+=vec3(inst.x,inst.y-.015,inst.z);}`,
-      fHead: `varying float vB,vH;${TINT}`, map: 'diffuseColor.rgb=grassTint(seasonAt(vWp.xz),vWp.xz)*mix(.55,1.55,vB)*(.82+.36*vH);diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.35,1.12,.55),step(.86,vH)*.5);',
+      fHead: `varying float vB,vH;${TINT}`, fMid: 'normal=normalize((viewMatrix*vec4(vWn,0.)).xyz);', map: 'diffuseColor.rgb=grassTint(seasonAt(vWp.xz),vWp.xz)*mix(.55,1.55,vB)*(.82+.36*vH);diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.35,1.12,.55),step(.86,vH)*.5);',
       fEnd: 'totalEmissiveRadiance+=diffuseColor.rgb*uSunCol*.055*vB*pow(max(dot(normalize(vWp-cameraPosition),uSunDir),0.),2.);'
     });
     this.grass = new THREE.Mesh(g, m); this.grass.frustumCulled = false; this.grass.receiveShadow = true; this.scene.add(this.grass);
@@ -119,7 +119,7 @@ export class Ground {
     const A = this.grassGeo.attributes.inst, a = A.array, f = this.f, area = Math.max(1, f.landArea()), dens = Math.min(46, this.MAXG / area * .93), step = 1 / Math.sqrt(dens); let n = 0; const R = makeRng(5);
     for (let z = -HALF + 2; z < HALF - 2; z += step) for (let x = -HALF + 2; x < HALF - 2; x += step) {
       const r1 = R(), r2 = R(), px = x + (r1 - .5) * step * 1.6, pz = z + (r2 - .5) * step * 1.6; if (n >= this.MAXG) break; const y = f.H(px, pz); if (y < .3) continue;
-      const nz = noise2(px * .9, pz * .9), sd = f.sample(f.sand, px, pz) + (nz - .5) * .5; if (sd > .42 || f.sample(f.rock, px, pz) + nz * .3 > .62) continue; if (f.slope(px, pz) > .62) continue; const w = f.waterY(px, pz); if (w !== null && w > y - .02) continue; if (fbm(px * .35, pz * .35, 2) < .30) continue;
+      const nz = noise2(px * .9, pz * .9), sd = f.sample(f.sand, px, pz) + (nz - .5) * .5; if (sd > .42 || f.sample(f.rock, px, pz) + nz * .3 > .62) continue; if (f.slope(px, pz) > .62) continue; const w = f.waterY(px, pz); if (w !== null && w > y - .02) continue; if (fbm(px * .35, pz * .35, 2) < .24 + R() * .14) continue;
       a[n * 4] = px; a[n * 4 + 1] = y; a[n * 4 + 2] = pz; a[n * 4 + 3] = R() * 40; n++;
     }
     this.grassGeo.instanceCount = n; A.needsUpdate = true;
