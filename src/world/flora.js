@@ -10,7 +10,7 @@ const L = 'leaf_broad', W1 = [1, 1, 1];
 // tex: 봄·여름·가을·겨울에 쓸 잎 그림 두 장과 고르는 표, col: 계절별 잎 색, cover: 계절별 잎 크기(0=앙상)
 const LEAF = {
   pine: { tex: ['leaf_pine', 'leaf_pine'], use: [0, 0, 0, 0], col: [[.060, .125, .040], [.050, .115, .036], [.070, .110, .036], [.050, .092, .042]], cover: [1, 1, 1, 1], n: 1.25, size: .74, flat: .5 },
-  cherry: { tex: ['leaf_blossom', L], use: [0, 1, 1, 1], col: [[.86, .50, .53], [.085, .165, .035], [.46, .145, .045], [.2, .1, .05]], cover: [1, .96, .9, 0], n: 1, size: .62 },
+  cherry: { tex: ['leaf_blossom', L], use: [0, 1, 1, 1], col: [[.80, .40, .45], [.085, .165, .035], [.46, .145, .045], [.2, .1, .05]], cover: [1, .96, .9, 0], n: 1, size: .62 },
   maple: { tex: ['leaf_maple', L], use: [1, 1, 0, 0], col: [[.20, .235, .045], [.075, .160, .030], [.62, .060, .030], [.2, .1, .05]], cover: [.86, 1, 1, 0], n: 1, size: .60 },
   ginkgo: { tex: ['leaf_ginkgo', 'leaf_ginkgo'], use: [0, 0, 0, 0], col: [[.21, .30, .055], [.105, .205, .035], [.84, .52, .035], [.2, .1, .05]], cover: [.84, 1, 1, 0], n: 1, size: .58 },
   zelkova: { tex: [L, L], use: [0, 0, 0, 0], col: [[.155, .245, .045], [.068, .150, .028], [.42, .185, .040], [.2, .1, .05]], cover: [.9, 1, 1, 0], n: .82, size: .74 },
@@ -41,10 +41,12 @@ function leafMaterial(key, S) {
   const VB = `vCard=card;vAo=ao;{vec3 org=(instanceMatrix*vec4(0.,0.,0.,1.)).xyz;vSe=seasonV(org.xz);float cv=dot(vSe,uCover);cv=mix(cv,smoothstep(ao*.5,ao*.5+.5,cv),step(cv,.8));transformed=cen+(position-cen)*cv;
     float gust=texture2D(uNoise,org.xz*.02+uTime*.05*vec2(1.,.4)).r-.40;float hk=clamp(cen.y*.22,0.,1.);transformed.xz+=vec2(1.,.45)*gust*uWind*hk*.30;transformed+=vec3(sin(uTime*2.1+cen.x*4.+org.x),sin(uTime*1.7+cen.z*5.),cos(uTime*1.9+cen.y*4.))*.018*uWind*(${S.hang ? '1.+3.*(1.-card.y)' : '1.'});}`;
   const PICK = 'vec4 ta=texture2D(tA,vCard),tb=texture2D(tB,vCard);float us=dot(vSe,uUse);vec4 lf=mix(ta,tb,step(.5,us));if(lf.a<.42)discard;';
+  // 산책 중 카메라 앞을 가리는 잎은 성기게 비운다
+  const NEAR = 'if(distance(vWp,cameraPosition)<.5+2.4*fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00583)))))discard;';
   const m = new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: .82 }); m.name = key;
   patch(m, {
     key: 'leaf' + key, uniforms: un, vHead: VH, vBegin: VB, snowK: .82, fHead: 'uniform sampler2D tA,tB;uniform vec4 uUse;uniform vec3 uLeaf[4],uMA,uMB;varying vec2 vCard;varying float vAo;varying vec4 vSe;',
-    map: `${PICK}vec3 dt=mix(vec3(1.),lf.rgb/mix(uMA,uMB,step(.5,us)),.8);dt=mix(vec3(dot(dt,vec3(.33))),dt,.45);diffuseColor.rgb*=(uLeaf[0]*vSe.x+uLeaf[1]*vSe.y+uLeaf[2]*vSe.z+uLeaf[3]*vSe.w)*dt*mix(.45,1.18,vAo);`,
+    map: `${NEAR}${PICK}vec3 dt=mix(vec3(1.),lf.rgb/mix(uMA,uMB,step(.5,us)),.8);dt=mix(vec3(dot(dt,vec3(.33))),dt,.45);diffuseColor.rgb*=(uLeaf[0]*vSe.x+uLeaf[1]*vSe.y+uLeaf[2]*vSe.z+uLeaf[3]*vSe.w)*dt*mix(.45,1.18,vAo);`,
     fMid: 'normal=normalize((viewMatrix*vec4(normalize(vWn+vec3(0.,.12,0.)),0.)).xyz);',
     fEnd: 'totalEmissiveRadiance+=diffuseColor.rgb*uSunCol*.075*pow(max(dot(normalize(vWp-cameraPosition),uSunDir),0.),2.)*vAo;'
   });

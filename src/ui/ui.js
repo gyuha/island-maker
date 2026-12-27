@@ -20,7 +20,7 @@ const LEAFDOT = { cherry: ['#f3b4bf', '#fbe6e2', '#d98ba6', '#d9b4d8'], maple: [
 
 export class UI {
   constructor(game, tools, sound) { this.g = game; this.t = tools; this.s = sound; this.root = document.getElementById('ui'); this.thumbs = new Thumbs(game); this.build(); this.wire(); this.tool(); this.season(); }
-  btn(icon, label, on, extra = {}) { return h('button', { type: 'button', class: 'ic ' + (extra.class || ''), 'aria-label': label, title: label, html: ICON[icon], ...extra, onclick: e => { this.s.start(); this.s.play('ui'); on(e); } }); }
+  btn(icon, label, on, extra = {}) { return h('button', { type: 'button', 'aria-label': label, title: label, html: ICON[icon], ...extra, class: 'ic ' + (extra.class || ''), onclick: e => { this.s.start(); this.s.play('ui'); on(e); } }); }
   build() {
     const { g, t } = this; this.hud = h('div', { id: 'hud' });
     this.undo = this.btn('undo', '되돌리기 (Ctrl+Z)', () => { t.finish(); t.select(null); g.undo(); }); this.redo = this.btn('redo', '다시 하기 (Ctrl+Shift+Z)', () => { t.select(null); g.redo(); });

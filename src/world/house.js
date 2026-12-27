@@ -59,13 +59,13 @@ const place = (x, y, z, ry = 0, sx = 1, sy = sx, sz = sx) => M().makeRotationY(r
 export function buildHouse(o) {
   const S = STYLES[o.style], v = S.vars[o.v % 4], R = makeRng(o.seed), out = [], mesh = new Mesher(), B = blocksOf(o), wallC = col(v.wall), wood = v.wood, lit = o.lit !== false, lamps = [], doors = [], solids = [], WOOD = [.36 * wood[0], .20 * wood[1], .115 * wood[2]], sfx = lit ? '#lit' : '';
   const put = (k, m, c) => out.push({ k, m, c }), inside = (x, z, m, skip) => B.some((b, i) => i !== skip && !b.hex && Math.abs(x - b.x) < b.w / 2 - m && Math.abs(z - b.z) < b.d / 2 - m);
-  const RB = S.bracket ? .34 : .04, top = eaveTop(o), roofs = [], roofC = Array.isArray(v.roof) ? v.roof : null;
+  const DEEP = o.shallow ? .1 : 2.6, RB = S.bracket ? .34 : .04, top = eaveTop(o), roofs = [], roofC = Array.isArray(v.roof) ? v.roof : null;
 
   B.forEach((b, bi) => {
     // 기단
     const bw = b.w + 1.0, bd = b.d + 1.0, foot = S.foot === 'fieldstone' ? [.50, .45, .38] : S.foot === 'basalt' ? [.17, .165, .16] : [.56, .53, .47];
-    if (b.hex) mesh.grid(S.foot, foot, 6, 1, (u, q) => { const a = (u * 6 + .5) * PI / 3, r = (b.w / 2 + .55) / Math.cos(PI / 6); return [Math.sin(a) * r, q ? S.base : -2.6, Math.cos(a) * r]; }, (u, q) => [u * 9, q * 3]), mesh.grid(S.foot, foot, 6, 1, (u, q) => { const a = (u * 6 + .5) * PI / 3, r = (1 - q) * (b.w / 2 + .55) / Math.cos(PI / 6); return [Math.sin(a) * r, S.base, Math.cos(a) * r]; }, (u, q) => [u * 6, q * 2]);
-    else { mesh.box(S.foot, foot, b.x, (S.base - 2.6) / 2 - .04, b.z, bw, S.base + 2.52, bd, 0, .62); mesh.box('granite', S.foot === 'basalt' ? [.23, .22, .215] : [.62, .59, .53], b.x, S.base - .045, b.z, bw + .10, .09, bd + .10, 0, .8); }
+    if (b.hex) mesh.grid(S.foot, foot, 6, 1, (u, q) => { const a = (u * 6 + .5) * PI / 3, r = (b.w / 2 + .55) / Math.cos(PI / 6); return [Math.sin(a) * r, q ? S.base : -DEEP, Math.cos(a) * r]; }, (u, q) => [u * 9, q * 3]), mesh.grid(S.foot, foot, 6, 1, (u, q) => { const a = (u * 6 + .5) * PI / 3, r = (1 - q) * (b.w / 2 + .55) / Math.cos(PI / 6); return [Math.sin(a) * r, S.base, Math.cos(a) * r]; }, (u, q) => [u * 6, q * 2]);
+    else { mesh.box(S.foot, foot, b.x, (S.base - DEEP) / 2 - .04, b.z, bw, S.base + DEEP - .08, bd, 0, .62); mesh.box('granite', S.foot === 'basalt' ? [.23, .22, .215] : [.62, .59, .53], b.x, S.base - .045, b.z, bw + .10, .09, bd + .10, 0, .8); }
 
     let y = S.base;
     for (let f = 0; f < o.floors; f++) {

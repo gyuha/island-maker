@@ -33,8 +33,8 @@ export class Sky {
       void main(){vec3 d=normalize(vD);vec3 c=skyBase(d);
       if(d.y>.0){vec2 q=vec2(atan(d.z,d.x)*42.,d.y*46.),id=floor(q);float h=h21(id);if(h>.82){float r=length(fract(q)-vec2(h21(id+3.),h21(id+9.))*.7-.15);c+=vec3(.9,.95,1.2)*smoothstep(.10*h,.0,r)*(.6+.4*sin(uTime*(1.+h*3.)+h*90.))*uNight*uNight*smoothstep(.02,.2,d.y);}
       vec3 md=normalize(vec3(-.42,.36,-.62));float m=dot(d,md);c+=vec3(1.6,1.5,1.2)*smoothstep(.9988,.9991,m)*uNight*(.75+.4*texture2D(uNoise,d.xy*5.).r)+vec3(.30,.36,.55)*pow(max(m,0.),60.)*.6*uNight;
-      vec2 p=d.xz/(d.y+.16);float n=texture2D(uNoise,p*.045+uTime*.0011).r*.62+texture2D(uNoise,p*.13-uTime*.0016).g*.28+texture2D(uNoise,p*.38).b*.12;float k=smoothstep(.62-uCloud*.26,.88-uCloud*.22,n)*smoothstep(.015,.16,d.y);
-      float s2=texture2D(uNoise,(p+uSunDir.xz*.9)*.045+uTime*.0011).r;vec3 lit=mix(uSkyHor*1.05+uSunCol*.10,uSkyHor*.72+uAmb*.10,smoothstep(.35,.8,s2));c=mix(c,lit,k*.86);
+      vec2 p=d.xz/(d.y*.8+.13);float n=texture2D(uNoise,p*.045+uTime*.0011).r*.62+texture2D(uNoise,p*.13-uTime*.0016).g*.28+texture2D(uNoise,p*.38).b*.12;float k=smoothstep(.56-uCloud*.26,.80-uCloud*.22,n)*smoothstep(.0,.07,d.y);
+      float s2=texture2D(uNoise,(p+uSunDir.xz*.9)*.045+uTime*.0011).r;vec3 lit=mix(uSkyHor*1.02+uSunCol*.07,uSkyHor*.62+uAmb*.12,smoothstep(.35,.8,s2));c=mix(c,lit,k*.86);
       c+=uSkySun*smoothstep(.9993,.9997,dot(d,uSunDir))*6.*(1.-uNight);}
       gl_FragColor=vec4(c,1.);}`
     });

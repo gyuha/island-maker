@@ -57,11 +57,11 @@ export class Ground {
         vec2 wv(vec2 p,float s,vec2 d){vec2 q=p*s+d*uTime;float e=.012;float a=texture2D(uNoise,q).r;return vec2(texture2D(uNoise,q+vec2(e,0.)).r-a,texture2D(uNoise,q+vec2(0.,e)).r-a)/e;}
         void main(){vec2 p=vWp.xz,uv=(p+${HALF.toFixed(1)})/${(CELL * N).toFixed(2)};bool inb=uv.x>0.&&uv.y>0.&&uv.x<1.&&uv.y<1.;float hy=inb?texture2D(uHeight,uv).r:-6.5,sh=inb?texture2D(uShore,uv).r:12.;float edge=inb?smoothstep(0.,.10,min(min(uv.x,uv.y),min(1.-uv.x,1.-uv.y))):0.;hy=mix(-6.5,hy,edge);sh=mix(12.,sh,edge);
         float dep=max(vWp.y-hy,0.);vec3 V=cameraPosition-vWp;float dist=length(V);V/=dist;float far=smoothstep(30.,170.,dist);
-        vec2 g=wv(p,.055,vec2(.010,.006))*.030+wv(p,.16,vec2(-.016,.012))*.022*(1.-far*.6)+wv(p,.52,vec2(.03,.025))*.012*(1.-far);g*=.8+.7*uRain;vec3 N=normalize(vec3(-g.x,.32+far*.25,-g.y));
+        vec2 g=wv(p,.055,vec2(.010,.006))*.030+wv(p,.16,vec2(-.016,.012))*.017*(1.-far*.6)+wv(p,.52,vec2(.03,.025))*.012*(1.-far);g*=.8+.7*uRain;vec3 N=normalize(vec3(-g.x,.32+far*.25,-g.y));
         float sw=texture2D(uNoise,p*.012+uTime*.001).r;vec3 shal=vec3(.085,.400,.360),mid=vec3(.018,.195,.225),deep=vec3(.010,.070,.120);vec3 c=mix(shal,mid,smoothstep(.25,2.4,dep+(sw-.5)*1.2));c=mix(c,deep,smoothstep(2.2,6.2,dep+(sw-.5)*2.6));
         c*=(uAmb*1.05+uSunCol*.26*max(uSunDir.y,.15));c+=shal*uSunCol*.035*pow(max(dot(V,-normalize(uSunDir+N*.6)),0.),3.);
         float F=.025+.72*pow(1.-max(dot(N,V),0.),4.6);vec3 R=reflect(-V,N);R.y=abs(R.y);c=mix(c,skyBase(R),clamp(F,0.,.82));
-        vec3 H=normalize(V+uSunDir);float sp=pow(max(dot(N,H),0.),420.)*2.2+pow(max(dot(N,H),0.),70.)*.10;c+=uSunCol*sp*(1.-uRain);
+        vec3 H=normalize(V+uSunDir);float sp=pow(max(dot(N,H),0.),420.)*2.2+pow(max(dot(N,H),0.),70.)*.10;c+=uSunCol*sp*(1.-uRain)*(1.-uNight*.65);
         float n1=texture2D(uNoise,p*.10+uTime*.006).g,n2=texture2D(uNoise,p*.34-uTime*.011).r;float ph=sh*.62-uTime*.34+n1*2.4;float band=pow(.5+.5*sin(ph*3.14159),9.);float reach=smoothstep(4.6,.3,sh)*step(.0,dep);
         float fo=smoothstep(.46,.60,band*reach*.95+n2*.34);fo=max(fo,smoothstep(.17+.10*sin(uTime*.55+n1*7.),.02,dep)*smoothstep(.30,.55,n2+.12));fo*=smoothstep(.36,.52,n2+.16*reach+.10);fo=clamp(fo,0.,1.)*smoothstep(7.,1.,sh);
         fo=max(fo,smoothstep(.84,.92,n1*.55+n2*.55)*.22*smoothstep(3.,9.,sh)*(1.-far));vec3 foam=vec3(.86,.93,.95)*(uAmb*.95+uSunCol*.24*max(uSunDir.y,.2));c+=lampLight(vWp,N)*.35;

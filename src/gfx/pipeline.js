@@ -34,9 +34,9 @@ export class Pipeline {
       up: pass(`varying vec2 vUv;uniform sampler2D tMap,tLow;uniform vec2 uPx;
         void main(){vec3 s=vec3(0.);for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++){float w=(x==0?2.:1.)*(y==0?2.:1.);s+=texture2D(tLow,vUv+vec2(x,y)*uPx).rgb*w;}gl_FragColor=vec4(texture2D(tMap,vUv).rgb+s/16.*.85,1.);}`, { tMap: tex, tLow: U(null), uPx: px }),
       dof: pass(`varying vec2 vUv;uniform sampler2D tMap;uniform vec2 uPx;uniform float uFocus,uDof;${DEPTH}
-        float coc(vec2 u){float z=linZ(u),d=(z-uFocus)/max(z,uFocus*.35);float c=smoothstep(.10,.85,abs(d))*(d>0.?1.:1.15);c=max(c,smoothstep(.72,1.15,abs(u.y-.46)*2.)*.6);return clamp(c*uDof,0.,1.);}
+        float coc(vec2 u){float z=linZ(u),d=(z-uFocus)/max(z,uFocus*.35);float c=smoothstep(.10,.85,abs(d))*(d>0.?.72:1.05);c=max(c,smoothstep(.72,1.15,abs(u.y-.46)*2.)*.6);return clamp(c*uDof,0.,1.);}
         void main(){float c0=coc(vUv),R=c0*uPx.y*17.;vec4 s=vec4(texture2D(tMap,vUv).rgb,1.);float asp=uPx.x/uPx.y,rn=fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00583))))*.9;
-        if(c0>.02)for(int i=1;i<36;i++){float fi=float(i),r=sqrt(fi/36.),a=fi*2.39996+rn;vec2 o=vec2(cos(a)*asp,sin(a))*r*R;vec2 u=vUv+o;float c=coc(u);float w=clamp(c*1.2/max(r*c0,.05),0.,1.);w=max(w,step(linZ(vUv)-.5,linZ(u))*.0);vec3 k=texture2D(tMap,u).rgb;w*=1.+min(max(k.r,k.g)*.22,.9);s+=vec4(k*w,w);}
+        if(c0>.02)for(int i=1;i<36;i++){float fi=float(i),r=sqrt(fi/36.),a=fi*2.39996+rn;vec2 o=vec2(cos(a)*asp,sin(a))*r*R;vec2 u=vUv+o;float c=coc(u);float w=clamp(c*1.2/max(r*c0,.05),0.,1.);w=max(w,step(linZ(vUv)-.5,linZ(u))*.0);vec3 k=min(texture2D(tMap,u).rgb,vec3(1.6));w*=1.+min(max(k.r,k.g)*.22,.9);s+=vec4(k*w,w);}
         gl_FragColor=vec4(s.rgb/s.a,c0);}`, { tMap: tex, tDepth: depth, uPx: px, uFocus: U(30), uDof: U(.6), uNF: nf }),
       out: pass(`varying vec2 vUv;uniform sampler2D tMap,tBlur,tBloom,tAO,tDepth;uniform vec2 uPx;uniform float uTime,uNight,uFilter;uniform sampler2D uNoise;
         vec3 tone(vec3 x){x*=.92;vec3 a=x*(x*2.38+.045),b=x*(x*2.30+.62)+.13;return clamp(a/b,0.,1.);}
