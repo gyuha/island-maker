@@ -1,6 +1,6 @@
 // 시나리오마다 새 브라우저에서 따로 돈다
 import { check } from './browser.mjs';
-const near = (a, b, e) => Math.abs(a - b) < e;
+const near = (a, b, e) => Math.abs(a - b) < e, kinds = async (p, T, tool) => { await T.tool(tool); return p.$$eval('.item', b => b.map(e => e.dataset.kind)); };
 
 export const SCENES = {
   async '땅과 물 도구'(p, T) {
@@ -28,11 +28,14 @@ export const SCENES = {
     await T.tool('house', 'choga'); await T.click(9, -6); check(await T.count('house', 'choga') === 1, '눌러서 짓기'); await T.view({ x: 0, z: 30, dist: 46, pitch: 1 }); const k = await T.count('house'); await T.click(-6, 34); check(await T.count('house') === k, '바다에는 집을 못 짓는다');
   },
 
-  async '목록의 모든 항목 놓기'(p, T) {
-    await T.plain(); await T.view({ x: 0, z: 0, dist: 74, yaw: 0, pitch: 1.05 }); const cat = await T.game(({ ui }) => ui && null) ?? null, spots = []; for (let z = -15; z <= 9; z += 4) for (let x = -20; x <= 20; x += 4) if (Math.hypot(x, z) < 22) spots.push([x, z]);
-    const list = async tool => { await T.tool(tool); return p.$$eval('.item', b => b.map(e => e.dataset.kind)); }; let made = 0;
-    for (const tool of ['plant', 'prop', 'critter']) { await T.plain(); let i = 0; for (const k of await list(tool)) { await T.tool(tool, k); const wet = ['lotus', 'nareutbae'].includes(k), [x, z] = wet ? [k === 'lotus' ? -27 : 27, -4] : spots[i++]; await T.click(x, z); check(await T.count(tool, k) === 1, `${tool}/${k} 놓기`); made++; } }
-    for (const k of await list('house')) { await T.plain(); await T.tool('house', k); await T.drag([[-3, -2], [0, 0], [3, 2]]); check(await T.count('house', k) === 1, `house/${k}`); made++; } for (const tool of ['wall', 'path']) { await T.plain(); let i = 0; for (const k of await list(tool)) { await T.tool(tool, k); const z = -12 + i++ * 4; await T.drag([[-8, z], [-2, z], [4, z], [8, z]]); check(await T.count(tool, k) === 1, `${tool}/${k}`); made++; } } check(made >= 70, `놓은 종류 ${made}`); return `${made}종`;
+  async '목록 전부 놓기: 초목·살림·동물'(p, T) {
+    await T.view({ x: 0, z: 0, dist: 74, yaw: 0, pitch: 1.05 }); const spots = []; for (let z = -15; z <= 9; z += 4) for (let x = -20; x <= 20; x += 4) if (Math.hypot(x, z) < 22) spots.push([x, z]);
+    let made = 0; for (const tool of ['plant', 'prop', 'critter']) { await T.plain(); let i = 0; for (const k of await kinds(p, T, tool)) { await T.tool(tool, k); const wet = ['lotus', 'nareutbae'].includes(k), [x, z] = wet ? [k === 'lotus' ? -27 : 27, -4] : spots[i++]; await T.click(x, z); check(await T.count(tool, k) === 1, `${tool}/${k} 놓기`); made++; } } check(made >= 58, `놓은 종류 ${made}`); return `${made}종`;
+  },
+
+  async '목록 전부 놓기: 한옥·담·길'(p, T) {
+    await T.view({ x: 0, z: 0, dist: 74, yaw: 0, pitch: 1.05 }); let made = 0; for (const k of await kinds(p, T, 'house')) { await T.plain(); await T.tool('house', k); await T.drag([[-3, -2], [0, 0], [3, 2]]); check(await T.count('house', k) === 1, `house/${k}`); made++; }
+    for (const tool of ['wall', 'path']) { await T.plain(); let i = 0; for (const k of await kinds(p, T, tool)) { await T.tool(tool, k); const z = -12 + i++ * 4; await T.drag([[-8, z], [-2, z], [4, z], [8, z]]); check(await T.count(tool, k) === 1, `${tool}/${k}`); made++; } } check(made >= 16, `놓은 종류 ${made}`); return `${made}종`;
   },
 
   async '산책·사진·계절·저장'(p, T) {
