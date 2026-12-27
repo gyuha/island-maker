@@ -48,7 +48,7 @@ export class Field {
       if (kind === 'hill') y = lerp(-3, .8 + top * smooth(.95, .0, q) + n, smooth(1.5, .72, q));
       else if (kind === 'crag') { const s = (top + n * 2.2) * smooth(1.12, .84, q); y = lerp(-3.4, Math.floor(s / 1.1) * 1.1 + smooth(.1, .75, s / 1.1 % 1) * 1.1, smooth(1.42, .98, q)); }
       else y = lerp(-3, top + n * (kind === 'beach' ? .25 : .7), smooth(kind === 'beach' ? 1.7 : 1.45, kind === 'beach' ? .55 : .62, q));
-      y = lerp(-6, y, edge); if (y > this.h[k] + .001) { const wasSea = this.h[k] < .05; this.h[k] = y; hit = true; if (wasSea) { this.w[k] = DRY; } const m = smooth(1.35, .5, q); if (kind === 'crag') { this.rock[k] = Math.max(this.rock[k], m); this.sand[k] *= 1 - m; } else if (kind === 'beach') this.sand[k] = Math.max(this.sand[k], y > -.5 ? 1 : this.sand[k]); else { this.sand[k] = lerp(this.sand[k], smooth(.75, .35, y), m); this.rock[k] *= 1 - m * .6; } }
+      y = lerp(-6, y, edge * smooth(r * 1.75, r * 1.3, d)); if (y > this.h[k] + .001) { const wasSea = this.h[k] < .05; this.h[k] = y; hit = true; if (wasSea) { this.w[k] = DRY; } const m = smooth(1.35, .5, q); if (kind === 'crag') { this.rock[k] = Math.max(this.rock[k], m); this.sand[k] *= 1 - m; } else if (kind === 'beach') this.sand[k] = Math.max(this.sand[k], y > -.5 ? 1 : this.sand[k]); else { this.sand[k] = lerp(this.sand[k], smooth(.75, .35, y), m); this.rock[k] *= 1 - m * .6; } }
     });
     if (hit) this.flood(); return hit;
   }

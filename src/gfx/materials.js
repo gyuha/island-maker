@@ -52,8 +52,9 @@ export function material(cls, lit = false) {
   const key = cls + (lit ? '#lit' : ''); if (cache.has(key)) return cache.get(key);
   const [tex, , rough, metal, nk] = TABLE[cls] || [null, 1, cls === 'glow' ? .6 : .72, 0, 0];
   const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: rough, metalness: metal }); m.name = key;
+  const pic = cls.startsWith('minhwa'); if (pic) m.map = Assets.tex(cls); // 병풍 그림은 색을 그대로 쓴다
   if (tex) { m.map = Assets.tex(tex); m.normalMap = Assets.tex(tex + '_n', false); m.normalScale.set(nk, nk); }
-  const opt = { key, mean: tex ? Assets.mean(tex) : undefined, texK: { onggi: .55, paint_r: .35, dan_g: .3, dan_r: .3, dan_b: .3, brick: .6 }[cls] };
+  const opt = { key, mean: tex ? Assets.mean(tex) : undefined, texK: pic ? 1 : { onggi: .55, paint_r: .35, dan_g: .3, dan_r: .3, dan_b: .3, brick: .6 }[cls] };
   if (cls === 'hanji') opt.fEnd = lit ? 'totalEmissiveRadiance+=vec3(1.,.66,.30)*(uNight*1.75+.03)*(.75+.5*diffuseColor.g);' : '';
   if (cls === 'glow') { opt.vHead = 'attribute float glow;varying float vGlow;'; opt.vBegin = 'vGlow=glow;'; opt.fHead = 'varying float vGlow;'; opt.snow = false; opt.fEnd = 'totalEmissiveRadiance+=diffuseColor.rgb*vGlow*mix(.32,1.25,uNight)*(.93+.07*sin(uTime*7.+vWp.x*5.));'; }
   if (cls === 'fur') opt.fOut = 'outgoingLight+=diffuseColor.rgb*uAmb*pow(1.-max(dot(normalize(vWn),normalize(cameraPosition-vWp)),0.),2.5)*.7;';
