@@ -1,0 +1,9 @@
+# 허수아비
+pole = add([cyl(0.045,1.7,segs=8,at=(0,0.02,0.85)),cyl(0.035,1.5,segs=8,axis=x,at=(0,0.02,1.22))]) | mat("wood",color=(0.52,0.36,0.23))
+coat = loft([(0.62,ellipse2d(0.32,0.20,segs=18)),(1.0,ellipse2d(0.24,0.16,segs=18)),(1.36,ellipse2d(0.17,0.12,segs=18))]) | mat("cloth",color=(0.88,0.84,0.74)) | smooth(50)
+sleeves = add([cone(0.13,0.10,0.52,segs=12,rot=(0,90,0),at=(-0.42,0.02,1.22)),cone(0.10,0.13,0.52,segs=12,rot=(0,90,0),at=(0.42,0.02,1.22))]) | mat("cloth",color=(0.88,0.84,0.74)) | smooth(40)
+tie = add([box(0.05,0.03,0.30,at=(0.03,-0.17,1.10),rot=(0,8,0)),box(0.36,0.05,0.05,at=(0,-0.12,1.02))]) | mat("dan_r",color=(0.76,0.26,0.22))
+head = sphere(0.18,segs=18,at=(0,0,1.54)) | mat("thatch",color=(0.90,0.76,0.50)) | smooth(60)
+face = add([sphere(0.022,segs=8,at=(x,-0.17,1.57)) for x in [-0.065,0.065]] + [box(0.09,0.02,0.014,at=(0,-0.176,1.48))]) | mat("ink",color=(0.12,0.09,0.08))
+hat = cone(0.42,0.02,0.27,segs=24,at=(0,0,1.76)) | mat("thatch",color=(0.80,0.63,0.36)) | smooth(50)
+straw = add([cone(0.05,0.10,0.2,segs=8,rot=(0,-90,0),at=(-0.74,0.02,1.22)),cone(0.05,0.10,0.2,segs=8,rot=(0,90,0),at=(0.74,0.02,1.22))]) | mat("thatch",color=(0.92,0.76,0.44))

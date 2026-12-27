@@ -1,0 +1,12 @@
+# 우물: 돌우물과 두레박, 초가 지붕
+_s = icosphere(0.5,subdiv=2) | deform("noise",amount=0.07,scale=2.0,octaves=2,seed=4) | scale(0.42,0.30,0.27)
+r0 = union([_s | move(0,-0.70,0) | rot(0,0,i*36) | move(0,0,0.12) for i in range(10)]) | mat("granite",color=(0.68,0.65,0.59)) | smooth(60)
+r1 = union([_s | move(0,-0.69,0) | rot(0,0,18+i*36) | move(0,0,0.36) for i in range(10)]) | mat("granite",color=(0.74,0.70,0.64)) | smooth(60)
+r2 = union([_s | move(0,-0.68,0) | rot(0,0,i*36) | move(0,0,0.60) for i in range(10)]) | mat("granite",color=(0.63,0.60,0.55)) | smooth(60)
+lining = pipe(0.68,0.56,0.70) | move(0,0,0.35) | mat("granite",color=(0.45,0.43,0.40))
+water = cyl(0.57,0.02,segs=28,at=(0,0,0.50)) | mat("water",color=(0.16,0.42,0.48),roughness=0.08)
+posts = add([cyl(0.055,2.0,segs=10,at=(x,0,1.0)) for x in [-0.86,0.86]]) | mat("wood",color=(0.46,0.31,0.20)) | smooth(40)
+axle = cyl(0.05,1.8,segs=10,axis=x,at=(0,0,1.62)) | mat("wood",color=(0.54,0.37,0.24)) | smooth(40)
+roof = extrude2d([(-0.92,1.88),(-0.88,1.80),(0,2.20),(0.88,1.80),(0.92,1.88),(0.55,2.22),(0,2.44),(-0.55,2.22)],-1.15,1.15,plane="yz") | mat("thatch",color=(0.83,0.66,0.38)) | smooth(50)
+rope = cyl(0.014,0.72,segs=6,at=(0.1,0,1.28)) | mat("thatch",color=(0.8,0.68,0.44))
+bucket = revolve([(0,0.78),(0.11,0.78),(0.15,1.0),(0.13,1.0),(0.10,0.82),(0,0.82)],segs=16) | move(0.1,0,0) | mat("wood",color=(0.60,0.42,0.27)) | smooth(40)

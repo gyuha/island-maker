@@ -1,0 +1,6 @@
+# 맷돌
+tray = revolve([(0,0),(0.40,0),(0.48,0.08),(0.48,0.18),(0.42,0.18),(0.40,0.12),(0,0.12)],segs=28) | mat("wood",color=(0.50,0.34,0.22)) | smooth(40)
+low = cyl(0.31,0.16,segs=28,at=(0,0,0.20)) | bevel(top_rim,0.015) | mat("granite",color=(0.60,0.58,0.54))
+high = cyl(0.31,0.17,segs=28,at=(0,0,0.375)) | bevel(top_rim,0.02) | cut(cyl(0.05,0.4,segs=14,at=(0.10,0.06,0.42))) | mat("granite",color=(0.72,0.69,0.64))
+grip = add([cyl(0.026,0.30,segs=10,at=(-0.24,0,0.56)),sphere(0.04,segs=10,at=(-0.24,0,0.72))]) | mat("wood",color=(0.46,0.30,0.19)) | smooth(50)
+beans = add([sphere(0.03,segs=8,at=(0.10+0.03*cos(i*2.1),0.06+0.03*sin(i*2.1),0.475)) for i in range(4)] + [sphere(0.028,segs=8,at=(0.40*cos(i*0.9),0.40*sin(i*0.9),0.15)) for i in range(7)]) | mat("dan_y",color=(0.90,0.76,0.42)) | smooth(60)

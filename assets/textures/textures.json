@@ -1,0 +1,40 @@
+{
+  "endpoint": "http://localhost:7860/sdapi/v1/txt2img",
+  "defaults": { "size": 768, "steps": 8, "guidance_scale": 1 },
+  "tileStyle": "Seamless texture map filling the entire frame edge to edge, flat orthographic view straight on, even diffuse light, no cast shadows, no perspective, no border, no text, stylized hand-painted 3D game texture with rich warm painterly detail and visible brush strokes. ",
+  "cardStyle": "Isolated on a completely flat solid pure blue #0000FF background, no shadow, no text, centered, filling most of the frame, stylized hand-painted 3D game foliage sprite, crisp edges. ",
+  "tiles": {
+    "plaster": "Off-white lime plaster wall of an old Korean hanok house, trowel marks, faint cream and grey stains, hairline cracks, small worn patches.",
+    "hwangto": "Korean yellow-ochre mud wall (hwangto), dried clay with chopped straw fibers embedded, small cracks, uneven warm brown patches.",
+    "wood": "Aged pine timber surface, long straight vertical wood grain running from top to bottom, a few knots and thin cracks, warm honey brown.",
+    "giwa": "Weathered dark blue-grey fired clay surface of a Korean roof tile, visible mottled lighter grey blotches, tiny pits, scratches, faint green-grey lichen spots.",
+    "thatch": "Rice straw thatch roof seen from above, dense layers of golden dry straw stalks all running vertically from top to bottom, varied pale gold and brown strands.",
+    "shingle": "Old split-wood shingles roof (Korean neowa), overlapping rough rectangular grey-brown pine boards in staggered horizontal rows, cracked grain.",
+    "granite": "Rough hewn light grey granite block surface, speckled black and white mineral grains, chisel marks, soft worn stains.",
+    "basalt": "Jeju island black volcanic basalt rock surface, dark charcoal grey, many small round pores and holes, rough texture.",
+    "fieldstone": "Korean traditional dry stone wall made of irregular rounded field stones in many sizes, warm grey and tan stones tightly packed, dark gaps between the stones.",
+    "cliff": "Natural weathered granite cliff rock surface, layered cracks, warm grey and beige, soft moss in crevices.",
+    "grass": "Lush short meadow grass seen directly from above, many tiny overlapping blades, fresh spring green with yellow-green and darker green variation, tiny clovers.",
+    "sand": "Fine pale beige beach sand seen directly from above, gentle wind ripples, tiny shell fragments and small pebbles scattered.",
+    "soil": "Packed dirt village footpath seen directly from above, warm brown earth, small pebbles, faint footprints and cracks.",
+    "paving": "Korean palace courtyard paving seen directly from above, irregular flat granite slabs (bakseok) of varied polygon shapes, light grey and beige, thin grass and dirt in the gaps.",
+    "dancheong": "Korean temple dancheong painted pattern band, repeating lotus flowers and layered color stripes in jade green, vermilion red, cobalt blue, white and ochre yellow, symmetrical ornamental geometric pattern.",
+    "hanji": "Warm white Korean hanji mulberry paper, long tangled fibers visible, soft cream tone, slightly translucent.",
+    "onggi": "Glazed dark brown Korean onggi earthenware surface, glossy ash glaze with vertical drips, reddish brown and black mottling, finger swipe marks.",
+    "bark": "Korean red pine tree bark, thick plated scales with deep vertical cracks, reddish orange-brown and dark grey.",
+    "ondol": "Traditional Korean ondol floor covered with oiled yellow hanji paper, large square sheets with overlapping seams, warm amber glossy surface."
+  },
+  "cards": {
+    "leaf_broad": "A dense clump of many small fresh green oval tree leaves on thin twigs, round cluster.",
+    "leaf_pine": "A dense clump of Korean red pine needles, long dark green needle tufts radiating from twigs, flat horizontal cluster.",
+    "leaf_blossom": "A dense clump of pale pink cherry blossoms with a few buds on thin dark twigs, round cluster.",
+    "leaf_maple": "A dense clump of vivid red Korean maple leaves with pointed seven lobes on thin twigs, round cluster.",
+    "leaf_ginkgo": "A dense clump of bright golden yellow fan-shaped ginkgo leaves on thin twigs, round cluster.",
+    "leaf_willow": "Many long thin drooping weeping willow branches hanging straight down with narrow light green leaves.",
+    "leaf_bamboo": "A cluster of long slender pointed green bamboo leaves on thin green stems."
+  },
+  "pictures": {
+    "minhwa_tiger": "Korean Joseon folk painting (minhwa) of a funny friendly tiger sitting under a pine tree with a magpie on a branch, muted mineral pigments on aged hanji paper, flat naive style, no text.",
+    "minhwa_sun": "Korean royal folding screen painting Irworobongdo, red sun and white moon over five stylized blue-green mountain peaks, two waterfalls, red pine trees, stylized waves, mineral pigments, symmetrical, no text."
+  }
+}

@@ -1,0 +1,5 @@
+# 지게와 나뭇짐
+legs = add([tube([(s*0.30,0.05,0),(s*0.22,0.0,0.7),(s*0.12,-0.02,1.42)],r=0.038) for s in [-1,1]] + [tube([(s*0.24,0.02,0.52),(s*0.26,0.52,0.72)],r=0.03) for s in [-1,1]] + [cyl(0.028,0.5,segs=8,axis=x,at=(0,0.02,0.42)),cyl(0.028,0.42,segs=8,axis=x,at=(0,0,0.78)),cyl(0.028,0.32,segs=8,axis=x,at=(0,0,1.16))]) | mat("wood",color=(0.52,0.36,0.23)) | smooth(40)
+prop = tube([(0.05,-0.62,0),(0.02,-0.06,1.05)],r=0.03) | mat("wood",color=(0.58,0.41,0.26)) | smooth(40)
+load = add([cyl(0.05,0.95,segs=8,axis=x,at=(0.02*sin(i*4+j),0.13+j*0.10+(0.05 if i%2==1 else 0),0.72+i*0.09)) for i in range(6) for j in range(4)]) | mat("bark",color=(0.50,0.34,0.22)) | smooth(40)
+rope = add([box(0.03,0.52,0.03,at=(x,0.28,1.24)) for x in [-0.25,0.25]]) | mat("thatch",color=(0.84,0.70,0.44))

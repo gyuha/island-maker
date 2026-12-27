@@ -1,0 +1,27 @@
+{
+  "name": "doran-island",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "도란섬 — 한국 분위기의 작은 섬을 꾸미는 브라우저 3D 게임",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "textures": "node tools/gen-textures.mjs && node tools/process-textures.mjs",
+    "models": "node tools/build-models.mjs",
+    "check:assets": "node tools/check-assets.mjs",
+    "test": "vitest run",
+    "e2e": "node tests/e2e/run.mjs",
+    "perf": "node tests/e2e/perf.mjs"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1",
+    "sharp": "^0.35.6",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

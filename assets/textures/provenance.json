@@ -1,0 +1,82 @@
+{
+  "plaster": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Seamless texture map filling the entire frame edge to edge, flat orthographic view straight on, even diffuse light, no cast shadows, no perspective, no border, no text, stylized hand-painted 3D game texture with rich warm painterly detail and visible brush strokes. Off-white lime plaster wall of an old Korean hanok house, trowel marks, faint cream and grey stains, hairline cracks, small worn patches.",
+    "seed": 6477373,
+    "steps": 8,
+    "size": 768,
+    "sha256": "63b0dd9b9465413a42319f48efde4014796c098b3e4a498733422213351ee4e9"
+  },
+  "hwangto": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Seamless texture map filling the entire frame edge to edge, flat orthographic view straight on, even diffuse light, no cast shadows, no perspective, no border, no text, stylized hand-painted 3D game texture with rich warm painterly detail and visible brush strokes. Korean yellow-ochre mud wall (hwangto), dried clay with chopped straw fibers embedded, small cracks, uneven warm brown patches.",
+    "seed": 1296981,
+    "steps": 8,
+    "size": 768,
+    "sha256": "2315d6bef6de82b591d28523b921eae70ca145cff686f973280faf8fd126cf99"
+  },
+  "wood": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Seamless texture map filling the entire frame edge to edge, flat orthographic view straight on, even diffuse light, no cast shadows, no perspective, no border, no text, stylized hand-painted 3D game texture with rich warm painterly detail and visible brush strokes. Aged pine timber surface, long straight vertical wood grain running from top to bottom, a few knots and thin cracks, warm honey brown.",
+    "seed": 2261277,
+    "steps": 8,
+    "size": 768,
+    "sha256": "8dee2341a05dd911f256913e9b423551638152d42dc96289b591655fa3617e9a"
+  },
+  "giwa": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Seamless texture map filling the entire frame edge to edge, flat orthographic view straight on, even diffuse light, no cast shadows, no perspective, no border, no text, stylized hand-painted 3D game texture with rich warm painterly detail and visible brush strokes. Weathered dark blue-grey fired clay surface of a Korean roof tile, visible mottled lighter grey blotches, tiny pits, scratches, faint green-grey lichen spots.",
+    "seed": 8295271,
+    "steps": 8,
+    "size": 768,
+    "sha256": "22f874b9f1b03e0bd91c0bd53924da93827637cfb21b169969d5552e4202021e"
+  },
+  "thatch": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Seamless texture map filling the entire frame edge to edge, flat orthographic view straight on, even diffuse light, no cast shadows, no perspective, no border, no text, stylized hand-painted 3D game texture with rich warm painterly detail and visible brush strokes. Rice straw thatch roof seen from above, dense layers of golden dry straw stalks all running vertically from top to bottom, varied pale gold and brown strands.",
+    "seed": 8786535,
+    "steps": 8,
+    "size": 768,
+    "sha256": "751359acc08146b19dbb8cfd93dc955d430fc1f92eb6eba5ed9cabb0821b7158"
+  },
+  "shingle": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Seamless texture map filling the entire frame edge to edge, flat orthographic view straight on, even diffuse light, no cast shadows, no perspective, no border, no text, stylized hand-painted 3D game texture with rich warm painterly detail and visible brush strokes. Old split-wood shingles roof (Korean neowa), overlapping rough rectangular grey-brown pine boards in staggered horizontal rows, cracked grain.",
+    "seed": 1800177,
+    "steps": 8,
+    "size": 768,
+    "sha256": "bbef45167459c4cd679757e0fdf3838ebdf218249be27a31e5a8f1256d69fba4"
+  },
+  "granite": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Seamless texture map filling the entire frame edge to edge, flat orthographic view straight on, even diffuse light, no cast shadows, no perspective, no border, no text, stylized hand-painted 3D game texture with rich warm painterly detail and visible brush strokes. Rough hewn light grey granite block surface, speckled black and white mineral grains, chisel marks, soft worn stains.",
+    "seed": 12533044,
+    "steps": 8,
+    "size": 768,
+    "sha256": "3a6c7aedf049925b482d62ec623c7b6c2374e97d05ce74a01d0c333f9231ac23"
+  },
+  "basalt": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Seamless texture map filling the entire frame edge to edge, flat orthographic view straight on, even diffuse light, no cast shadows, no perspective, no border, no text, stylized hand-painted 3D game texture with rich warm painterly detail and visible brush strokes. Jeju island black volcanic basalt rock surface, dark charcoal grey, many small round pores and holes, rough texture.",
+    "seed": 9496218,
+    "steps": 8,
+    "size": 768,
+    "sha256": "9e457545f07fd43e6f5598282055d53af0065ec9cd8e61b8af7e26da94c3e09d"
+  },
+  "fieldstone": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Seamless texture map filling the entire frame edge to edge, flat orthographic view straight on, even diffuse light, no cast shadows, no perspective, no border, no text, stylized hand-painted 3D game texture with rich warm painterly detail and visible brush strokes. Korean traditional dry stone wall made of irregular rounded field stones in many sizes, warm grey and tan stones tightly packed, dark gaps between the stones.",
+    "seed": 16377963,
+    "steps": 8,
+    "size": 768,
+    "sha256": "ac570e643f3ac3c540e6f9c9749780407a52394b3812726fc44b055c2af08eaf"
+  },
+  "cliff": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Seamless texture map filling the entire frame edge to edge, flat orthographic view straight on, even diffuse light, no cast shadows, no perspective, no border, no text, stylized hand-painted 3D game texture with rich warm painterly detail and visible brush strokes. Natural weathered granite cliff rock surface, layered cracks, warm grey and beige, soft moss in crevices.",
+    "seed": 10392809,
+    "steps": 8,
+    "size": 768,
+    "sha256": "8e369b0b9f44828bf6b376cf462d2f0a034ec6aa80e799a288e168f71ab6c1d8"
+  }
+}

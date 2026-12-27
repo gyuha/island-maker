@@ -1,0 +1,6 @@
+# 전돌 굴뚝 (기와 모자)
+stack = box(0.52,0.52,1.5,at=(0,0,0.75)) | mat("brick",color=(0.62,0.38,0.28))
+bands = add([box(0.535,0.535,0.022,at=(0,0,0.12+i*0.13)) for i in range(11)]) | mat("plaster",color=(0.84,0.80,0.72))
+flower = add([box(0.2,0.55,0.2,at=(0,0,0.95),rot=(0,45,0))]) | mat("plaster",color=(0.9,0.86,0.76))
+hat = add([box(0.78-i*0.16,0.78-i*0.16,0.06,at=(0,0,1.54+i*0.06)) for i in range(4)]) | mat("giwa",color=(0.26,0.29,0.32))
+pot = cyl(0.09,0.2,segs=12,at=(0,0,1.84)) | mat("onggi",color=(0.33,0.19,0.13))

@@ -1,0 +1,4 @@
+# 들꽃 한 송이 (꽃잎 색은 게임에서 고른다)
+stem = cyl(0.008,0.26,segs=6,at=(0,0,0.13)) | mat("green",color=(0.36,0.58,0.26))
+petals = union([sphere(0.5,segs=8) | scale(0.055,0.09,0.022) | move(0,-0.05,0) | rot(0,0,i*72) for i in range(5)]) | rot(14,0,0) | move(0,0,0.27) | mat("petal",color=(1,1,1)) | smooth(60)
+core = sphere(0.026,segs=8,at=(0,0,0.28)) | mat("dan_y",color=(0.98,0.80,0.28)) | smooth(60)

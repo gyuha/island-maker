@@ -1,0 +1,11 @@
+# 성곽: 큰 성돌과 여장
+_b = box(1,1,1) | bevel(all,0.05)
+row = [(z,o) for (z,o) in [(0.30,0.0),(0.86,0.25),(1.38,0.0),(1.86,0.25)]]
+core = box(1.0,0.9,2.1,at=(0,0,1.05)) | mat("granite",color=(0.50,0.47,0.43))
+b1 = union([_b | scale(0.485,1.12,0.55) | move(-0.25+i*0.5,0,0.29) for i in range(2)]) | mat("granite",color=(0.70,0.66,0.60))
+b2 = union([_b | scale(0.32,1.08,0.50) | move(-0.335+i*0.335,0,0.83) for i in range(3)]) | mat("granite",color=(0.76,0.72,0.65))
+b3 = union([_b | scale(0.485,1.04,0.46) | move(-0.25+i*0.5,0,1.32) for i in range(2)]) | mat("granite",color=(0.66,0.63,0.58))
+b4 = union([_b | scale(0.32,1.0,0.44) | move(-0.335+i*0.335,0,1.78) for i in range(3)]) | mat("granite",color=(0.74,0.70,0.64))
+brow = box(1.0,1.12,0.10,at=(0,0,2.05)) | mat("granite",color=(0.62,0.59,0.54))
+yeo = box(0.86,0.34,0.66,at=(0,-0.32,2.43)) | cut(box(0.13,1,0.20,at=(0,-0.32,2.42))) | mat("brick",color=(0.55,0.50,0.46))
+cap = extrude2d([(-0.55,2.76),(-0.09,2.76),(-0.32,2.94)],-0.47,0.47,plane="yz") | mat("giwa",color=(0.32,0.34,0.36))

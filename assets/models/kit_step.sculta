@@ -1,0 +1,7 @@
+# 섬돌과 고무신
+slab = box(1.35,0.46,0.26,at=(0,0,0.13)) | bevel(all,0.035,segs=2) | deform("noise",amount=0.012,scale=3) | mat("granite",color=(0.66,0.64,0.60)) | smooth(50)
+_sole = loft([(0.0,ellipse2d(0.045,0.11,segs=16)),(0.05,ellipse2d(0.052,0.118,segs=16))])
+_hole = loft([(0.02,ellipse2d(0.030,0.075,at=(0,0.02),segs=16)),(0.08,ellipse2d(0.036,0.085,at=(0,0.02),segs=16))])
+shoes = _sole | cut(_hole) | mat("rubber",color=(0.95,0.93,0.90),roughness=0.4) | smooth(50)
+inst(shoes,at=[(-0.12,-0.02,0.262),(0.0,-0.02,0.262)],name="shoe")
+del("shoes")

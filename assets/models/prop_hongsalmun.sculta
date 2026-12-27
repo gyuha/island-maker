@@ -1,0 +1,10 @@
+# 홍살문
+posts = add([cyl(0.11,4.0,segs=14,at=(x,0,2.0)) for x in [-1.35,1.35]]) | mat("paint_r",color=(0.72,0.17,0.12)) | smooth(40)
+bars = add([cyl(0.065,3.2,segs=12,axis=x,at=(0,0,z)) for z in [3.05,3.65]]) | mat("paint_r",color=(0.72,0.17,0.12)) | smooth(40)
+arrows = add([cyl(0.026,1.25,segs=8,at=(-1.2+i*0.2,0,3.58)) for i in range(13)] + [cone(0.05,0.004,0.16,segs=8,at=(-1.2+i*0.2,0,4.27)) for i in range(13)]) | mat("paint_r",color=(0.76,0.20,0.14))
+sam = cyl(0.27,0.07,segs=28,axis=y,at=(0,-0.03,3.36)) | mat("dan_y",color=(0.90,0.70,0.26))
+taegeuk_r = cyl(0.21,0.09,segs=28,axis=y,at=(0,-0.035,3.36)) | cut(box(1,1,0.5,at=(0,0,3.11))) | mat("dan_r",color=(0.80,0.18,0.15))
+taegeuk_b = cyl(0.21,0.088,segs=28,axis=y,at=(0,-0.035,3.36)) | cut(box(1,1,0.5,at=(0,0,3.61))) | mat("dan_b",color=(0.14,0.32,0.64))
+swirl_r = cyl(0.105,0.10,segs=20,axis=y,at=(-0.105,-0.036,3.36)) | mat("dan_r",color=(0.80,0.18,0.15))
+swirl_b = cyl(0.105,0.10,segs=20,axis=y,at=(0.105,-0.036,3.36)) | mat("dan_b",color=(0.14,0.32,0.64))
+stones = add([cone(0.26,0.18,0.30,segs=10,at=(x,0,0.15)) for x in [-1.35,1.35]]) | mat("granite",color=(0.7,0.67,0.62))
