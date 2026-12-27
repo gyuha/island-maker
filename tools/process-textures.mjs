@@ -7,6 +7,8 @@ const lin = v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4;
 const S = 512, wrap = i => (i + S) % S;
 // 구조가 있는 무늬는 저주파 보정을 약하게
 const FLAT = { dancheong: 0, ondol: .5, paving: .7, fieldstone: .7, shingle: .7 };
+// 재질 색은 게임이 정하고 텍스처는 결만 준다. 채널이 0에 가까우면 평균으로 나눌 때 튀므로 채도를 누른다
+const CHROMA = { dancheong: 1 };
 
 async function tile(name) {
   // 생성 이미지의 테두리 효과를 피하려고 안쪽 88%만 쓴다
@@ -26,7 +28,9 @@ async function tile(name) {
     }
     return o;
   };
-  const g = blend(blend(f, 0), 1), o = Buffer.from(Uint8Array.from(g, v => Math.max(0, Math.min(255, v)))), h = new Float32Array(n);
+  const g = blend(blend(f, 0), 1), ck = CHROMA[name] ?? .5;
+  for (let i = 0; i < n * 3; i += 3) { const l = g[i] * .3 + g[i + 1] * .55 + g[i + 2] * .15; for (let c = 0; c < 3; c++) g[i + c] = l + (g[i + c] - l) * ck; }
+  const o = Buffer.from(Uint8Array.from(g, v => Math.max(0, Math.min(255, v)))), h = new Float32Array(n);
   for (let i = 0; i < n; i++) h[i] = (o[i * 3] + o[i * 3 + 1] + o[i * 3 + 2]) / 765;
   const nm = Buffer.alloc(n * 3), m = [0, 0, 0], H = (x, y) => h[wrap(y) * S + wrap(x)];
   for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
@@ -40,10 +44,16 @@ async function tile(name) {
   return m.map(v => +v.toFixed(4));
 }
 async function card(name) {
-  const N = 256, { data } = await sharp(`${DIR}/raw/${name}.png`).removeAlpha().resize(N, N).raw().toBuffer({ resolveWithObject: true });
+  const N = 256, src = sharp(`${DIR}/raw/${name}.png`).removeAlpha(), W = (await src.metadata()).width, full = await src.raw().toBuffer(), alpha = (r, g, b) => {
+    const a = Math.max(0, Math.min(1, 1 - (b - Math.max(r, g) - 24) / 70)), trunk = !/maple|ginkgo/.test(name) && r > g * 1.12 && r > b * 1.25 && r < 190; return trunk ? 0 : a; // 갈색 밑동과 가지는 뺀다
+  };
+  // 잎이 있는 네모만 남긴다
+  const row = new Int32Array(W), col = new Int32Array(W); for (let y = 0; y < W; y++) for (let x = 0; x < W; x++) { const i = (y * W + x) * 3; if (alpha(full[i], full[i + 1], full[i + 2]) > .8) { row[y]++; col[x]++; } }
+  const ends = a => [a.findIndex(v => v > W * .03), W - 1 - [...a].reverse().findIndex(v => v > W * .03)], [y0, y1] = ends(row), [x0, x1] = ends(col);
+  const data = await sharp(await src.clone().extract({ left: x0, top: y0, width: x1 - x0 + 1, height: y1 - y0 + 1 }).png().toBuffer()).resize(N, N, { fit: 'fill' }).raw().toBuffer();
   const o = Buffer.alloc(N * N * 4), m = [0, 0, 0]; let cnt = 0;
   for (let i = 0; i < N * N; i++) {
-    let [r, g, b] = data.subarray(i * 3, i * 3 + 3); const over = b - Math.max(r, g), al = Math.max(0, Math.min(1, 1 - (over - 24) / 70));
+    let [r, g, b] = data.subarray(i * 3, i * 3 + 3); const al = alpha(r, g, b);
     b = Math.min(b, Math.max(r, g) + 4); // 파란 배경 번짐 제거
     o.set([r, g, b, al * 255], i * 4); if (al > .8) { cnt++; [r, g, b].forEach((v, c) => { m[c] += lin(v); }); }
   }

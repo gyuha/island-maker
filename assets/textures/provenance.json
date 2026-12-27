@@ -198,5 +198,29 @@
     "steps": 8,
     "size": 768,
     "sha256": "5b545755f092f197c397b0fbaadca5a78578d0e5e896c12848479acd83f28eb1"
+  },
+  "leaf_bamboo": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Isolated on a completely flat solid pure blue #0000FF background, no shadow, no text, centered, filling most of the frame, stylized hand-painted 3D game foliage sprite, crisp edges. A cluster of long slender pointed green bamboo leaves on thin green stems.",
+    "seed": 5998583,
+    "steps": 8,
+    "size": 768,
+    "sha256": "649ac6ab331f0baf63470fedf3fbb4d005c102d7a7a69a9577645a5744cada8e"
+  },
+  "minhwa_tiger": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Korean Joseon folk painting (minhwa) of a funny friendly tiger sitting under a pine tree with a magpie on a branch, muted mineral pigments on aged hanji paper, flat naive style, no text.",
+    "seed": 813909,
+    "steps": 8,
+    "size": 768,
+    "sha256": "94f1eda3ed51ede5aafda8eb38118cd36cf7bf2971772380d0f648da5fc45eff"
+  },
+  "minhwa_sun": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Korean royal folding screen painting Irworobongdo, red sun and white moon over five stylized blue-green mountain peaks, two waterfalls, red pine trees, stylized waves, mineral pigments, symmetrical, no text.",
+    "seed": 5936561,
+    "steps": 8,
+    "size": 768,
+    "sha256": "40c863b6889e2c7081a768471d9b99ea1fdf53bcfe8eea5b0adca80342265f7f"
   }
 }
