@@ -44,6 +44,13 @@ export const Assets = {
     return out;
   },
 
+  /** 부품을 움직이는 것(이름이 pat에 맞는 것)과 나머지로 나눈다. still: 배치기용 모델 이름 */
+  split(name, pat) {
+    const key = name + '|still'; if (this.models[key + 'm']) return this.models[key + 'm']; const re = new RegExp(pat), mv = this.raw[name].filter(p => re.test(p.name)), rest = this.raw[name].filter(p => !re.test(p.name)), pv = mv[0].pivot;
+    const join = (ps, off) => { const by = new Map(); for (const p of ps) by.set(p.cls, [...(by.get(p.cls) || []), p.geo]); return [...by].map(([cls, gs]) => { const geo = gs.length > 1 ? mergeGeometries(gs) : gs[0].clone(); if (off) geo.translate(-off.x, -off.y, -off.z); if (cls !== 'glow') geo.deleteAttribute('glow'); return { cls, geo }; }); };
+    if (rest.length) this.models[key] = { list: join(rest) }; return this.models[key + 'm'] = { still: rest.length ? key : null, move: { pivot: pv, list: join(mv, pv) } };
+  },
+
   /** 움직이지 않는 모델: 재질별로 합친 지오메트리 목록 */
   model(name) {
     if (this.models[name]) return this.models[name];
