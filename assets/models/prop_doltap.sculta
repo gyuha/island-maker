@@ -1,0 +1,6 @@
+# 소원 돌탑
+_s = icosphere(0.5,subdiv=2) | deform("noise",amount=0.09,scale=1.7,octaves=2,seed=9)
+s0 = union([_s | scale(0.62,0.50,0.32) | move(0,-0.36,0) | rot(0,0,i*60) | move(0,0,0.14) for i in range(6)]) | mat("granite",color=(0.60,0.57,0.52)) | smooth(55)
+s1 = union([_s | scale(0.56,0.46,0.28) | move(0,-0.26,0) | rot(0,0,30+i*72) | move(0,0,0.38) for i in range(5)]) | mat("granite",color=(0.70,0.66,0.60)) | smooth(55)
+s2 = union([_s | scale(0.50,0.42,0.26) | move(0,-0.17,0) | rot(0,0,i*90) | move(0,0,0.60) for i in range(4)]) | mat("granite",color=(0.64,0.61,0.56)) | smooth(55)
+s3 = union([_s | scale(0.50,0.40,0.22) | move(0,0,0.80),_s | scale(0.38,0.34,0.20) | rot(0,0,40) | move(0.02,0,0.97),_s | scale(0.27,0.24,0.17) | move(-0.01,0,1.12),_s | scale(0.16,0.15,0.13) | move(0.01,0,1.25)]) | mat("granite",color=(0.74,0.70,0.64)) | smooth(55)

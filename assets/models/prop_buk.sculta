@@ -1,0 +1,9 @@
+# 큰북과 북틀
+drum = cyl(0.52,0.62,segs=32,axis="y",at=(0,0,1.15)) | mat("dan_r",color=(0.70,0.18,0.14)) | smooth(40)
+skins = add([cyl(0.50,0.03,segs=32,axis="y",at=(0,yy,1.15)) for yy in [-0.32,0.32]]) | mat("hanji",color=(0.94,0.88,0.74))
+taegeuk_r = cyl(0.21,0.05,segs=28,axis="y",at=(0,-0.325,1.15)) | cut(box(1,1,0.5,at=(0,-0.3,0.90))) | mat("dan_r",color=(0.82,0.20,0.17))
+taegeuk_b = cyl(0.21,0.049,segs=28,axis="y",at=(0,-0.325,1.15)) | cut(box(1,1,0.5,at=(0,-0.3,1.40))) | mat("dan_b",color=(0.14,0.32,0.66))
+swirl_r = cyl(0.105,0.054,segs=20,axis="y",at=(-0.105,-0.326,1.15)) | mat("dan_r",color=(0.82,0.20,0.17))
+swirl_b = cyl(0.105,0.054,segs=20,axis="y",at=(0.105,-0.326,1.15)) | mat("dan_b",color=(0.14,0.32,0.66))
+studs = add([sphere(0.022,segs=8,at=(0.515*cos(i*0.2618),y,1.15+0.515*sin(i*0.2618))) for i in range(24) for y in [-0.26,0.26]]) | mat("dan_y",color=(0.90,0.72,0.30))
+frame = add([box(0.12,0.12,1.95,at=(x,0,0.97)) for x in [-0.74,0.74]] + [box(1.9,0.14,0.13,at=(0,0,1.95)),box(1.5,0.10,0.10,at=(0,0,0.42))] + [box(0.14,0.85,0.12,at=(x,0,0.06)) for x in [-0.74,0.74]]) | mat("dan_g",color=(0.16,0.42,0.36))

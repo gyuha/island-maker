@@ -1,0 +1,9 @@
+# 평상: 수박과 부채
+top = add([box(1.9,0.15,0.05,at=(0,-0.60+i*0.17,0.42)) for i in range(8)]) | mat("wood",color=(0.66,0.47,0.31))
+legs = add([box(0.11,0.11,0.40,at=(x,y,0.20)) for x in [-0.82,0.82] for y in [-0.52,0.52]] + [box(1.8,0.08,0.10,at=(0,y,0.35)) for y in [-0.54,0.54]]) | mat("wood",color=(0.46,0.31,0.20))
+melon = sphere(0.17,segs=24,at=(-0.45,0.12,0.61)) | mat("green",color=(0.16,0.42,0.17),roughness=0.4) | smooth(60)
+stripes = add([torus(0.168,0.012,segs=24,rings=6,rot=(90,0,i*36),at=(-0.45,0.12,0.61)) for i in range(5)]) | mat("green",color=(0.06,0.20,0.09))
+plate = cyl(0.21,0.025,segs=20,at=(0.10,-0.12,0.458)) | mat("white",color=(0.93,0.92,0.88))
+slices = union([cyl(0.13,0.045,segs=20,axis=y) | cut(box(1,1,0.5,at=(0,0,0.25))) | rot(0,0,i*50) | move(0.06+i*0.07,-0.15+i*0.05,0.60) for i in range(2)]) | mat("melon",color=(0.92,0.27,0.25))
+fan = cyl(0.15,0.012,segs=20,at=(0.60,0.18,0.455)) | mat("hanji",color=(0.95,0.86,0.66))
+grip = cyl(0.016,0.22,segs=8,axis=y,at=(0.60,-0.05,0.458)) | mat("wood",color=(0.5,0.32,0.2))

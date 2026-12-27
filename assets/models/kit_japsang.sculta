@@ -1,0 +1,3 @@
+# 추녀마루 잡상 하나
+body = sphere(0.07,segs=12,at=(0,0,0.08)) | scale(1,0.9,1.15) | mat("giwa",color=(0.34,0.36,0.38)) | smooth(60)
+head = sphere(0.05,segs=12,at=(0,-0.03,0.19)) | mat("giwa",color=(0.38,0.40,0.42)) | smooth(60)

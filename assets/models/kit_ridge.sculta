@@ -1,0 +1,5 @@
+# 용마루 한 토막 (길이 0.5, x축 방향)
+base = box(0.5,0.26,0.10,at=(0,0,0.05)) | mat("plaster",color=(0.86,0.84,0.78))
+lay = add([box(0.5,0.30,0.035,at=(0,0,z)) for z in [0.12,0.17,0.22]]) | bevel(outer_rim,0.004) | mat("giwa",color=(0.27,0.30,0.33))
+_c = cyl(0.10,0.5,segs=16,axis=x,at=(0,0,0.25))
+cap = _c | mat("giwa",color=(0.22,0.25,0.28)) | smooth(40)

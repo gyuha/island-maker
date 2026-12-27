@@ -1,0 +1,8 @@
+# 꽃담: 돌 기초 + 회벽 + 기와 지붕
+foot = box(1.0,0.40,0.42,at=(0,0,0.21)) | mat("fieldstone",color=(0.66,0.62,0.56))
+wall = box(1.0,0.30,0.72,at=(0,0,0.78)) | mat("hwangto",color=(0.86,0.72,0.52))
+lines = add([box(1.0,0.315,0.035,at=(0,0,z)) for z in [0.52,0.78,1.04]]) | mat("giwa",color=(0.36,0.38,0.40))
+flowers = add([cyl(0.045,0.335,segs=10,axis=y,at=(x+dx*0.06,0,0.91+dz*0.06)) for x in [-0.25,0.25] for (dx,dz) in [(1,0),(-1,0),(0,1),(0,-1)]]) | mat("brick",color=(0.66,0.36,0.26))
+eave = extrude2d([(-0.36,1.14),(0.36,1.14),(0.36,1.18),(0,1.38),(-0.36,1.18)],-0.5,0.5,plane="yz") | mat("giwa",color=(0.27,0.30,0.33))
+tiles = add([cyl(0.042,0.42,segs=8,axis=y,rot=(-s*29,0,0),at=(-0.4+i*0.2,s*0.19,1.295)) for i in range(5) for s in [-1,1]]) | mat("giwa",color=(0.24,0.27,0.30)) | smooth(40)
+ridge = cyl(0.07,1.0,segs=12,axis=x,at=(0,0,1.40)) | mat("giwa",color=(0.22,0.25,0.28)) | smooth(40)

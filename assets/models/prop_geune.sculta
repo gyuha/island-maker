@@ -1,0 +1,6 @@
+# 그네
+posts = union([cone(0.10,0.07,3.4,segs=12) | rot(0,s*8,0) | move(s*1.05,y,1.66) for s in [-1,1] for y in [0]]) | mat("wood",color=(0.48,0.32,0.21)) | smooth(40)
+beam = cyl(0.075,2.3,segs=12,axis=x,at=(0,0,3.22)) | mat("wood",color=(0.44,0.29,0.19)) | smooth(40)
+swing_rope = add([cyl(0.018,2.62,segs=8,at=(x,0,1.90)) for x in [-0.32,0.32]]) | mat("thatch",color=(0.82,0.70,0.46))
+swing_seat = box(0.80,0.26,0.05,at=(0,0,0.60)) | mat("wood",color=(0.62,0.42,0.27))
+ribbon = add([box(0.05,0.012,0.42,at=(x,0,2.92),rot=(0,x*20,0)) for x in [-0.95,0.95]] + [torus(0.10,0.028,segs=12,rings=6,rot=(0,90,0),at=(x,0,3.22)) for x in [-0.85,0.85]]) | mat("dan_r",color=(0.82,0.22,0.20))

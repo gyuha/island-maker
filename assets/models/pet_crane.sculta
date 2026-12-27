@@ -1,0 +1,12 @@
+# 두루미
+body = sphere(0.19,segs=22) | scale(0.85,1.45,0.88) | rot(-10,0,0) | move(0,0,0.78) | mat("fur",color=(0.97,0.97,0.96)) | smooth(60)
+tail = union([sphere(0.5,segs=12) | scale(0.09,0.34,0.13) | rot(24,0,a) | move(a*0.003,0.30,0.75) for a in [-22,0,22]]) | mat("fur",color=(0.11,0.11,0.13)) | smooth(60) | pivot((0,0.2,0.80))
+head_neck = tube(bezier([(0,-0.18,0.86),(0,-0.40,1.02),(0,-0.18,1.22),(0,-0.32,1.46)],segs=14),r=0.042) | mat("fur",color=(0.16,0.16,0.18)) | smooth(60) | pivot((0,-0.18,0.86))
+head_top = sphere(0.072,segs=16) | scale(0.9,1.15,0.95) | move(0,-0.345,1.49) | mat("fur",color=(0.97,0.97,0.96)) | smooth(60) | pivot((0,-0.18,0.86))
+head_crown = sphere(0.045,segs=12) | scale(1,1.2,0.5) | move(0,-0.35,1.548) | mat("dan_r",color=(0.86,0.16,0.14)) | smooth(60) | pivot((0,-0.18,0.86))
+head_beak = cone(0.020,0.003,0.22,segs=8,rot=(94,0,0),at=(0,-0.52,1.48)) | mat("wood",color=(0.56,0.50,0.38)) | pivot((0,-0.18,0.86))
+head_eyes = add([sphere(0.012,segs=8,at=(d*0.052,-0.395,1.505)) for d in [-1,1]]) | mat("ink",color=(0.06,0.05,0.05)) | pivot((0,-0.18,0.86))
+wing_l = sphere(0.5,segs=14) | scale(0.06,0.52,0.27) | move(-0.155,0.06,0.82) | mat("fur",color=(0.93,0.93,0.94)) | smooth(60) | pivot((-0.12,-0.05,0.90))
+wing_r = sphere(0.5,segs=14) | scale(0.06,0.52,0.27) | move(0.155,0.06,0.82) | mat("fur",color=(0.93,0.93,0.94)) | smooth(60) | pivot((0.12,-0.05,0.90))
+leg_fl = add([cyl(0.013,0.66,segs=8,at=(-0.06,0.02,0.33)),box(0.10,0.13,0.014,at=(-0.06,-0.02,0.008))]) | mat("ink",color=(0.20,0.19,0.18)) | pivot((-0.06,0.02,0.66))
+leg_fr = add([cyl(0.013,0.66,segs=8,at=(0.06,0.02,0.33)),box(0.10,0.13,0.014,at=(0.06,-0.02,0.008))]) | mat("ink",color=(0.20,0.19,0.18)) | pivot((0.06,0.02,0.66))

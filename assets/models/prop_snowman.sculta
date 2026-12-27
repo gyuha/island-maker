@@ -1,0 +1,7 @@
+# 갓 쓴 눈사람
+body = union([sphere(0.42,segs=24,at=(0,0,0.38)),sphere(0.30,segs=24,at=(0,0,0.95))]) | mat("snow",color=(0.96,0.97,1.0)) | smooth(60)
+gat = add([cyl(0.38,0.02,segs=28,at=(0,0,1.18)),cone(0.17,0.14,0.26,segs=24,at=(0,0,1.31))]) | mat("ink",color=(0.10,0.10,0.11)) | smooth(40)
+face = add([sphere(0.033,segs=10,at=(x,-0.275,1.02)) for x in [-0.10,0.10]] + [sphere(0.035,segs=10,at=(0,-0.41,z)) for z in [0.34,0.50]]) | mat("ink",color=(0.08,0.08,0.09))
+nose = cone(0.04,0.006,0.20,segs=10,rot=(90,0,0),at=(0,-0.37,0.94)) | mat("melon",color=(0.94,0.52,0.20))
+scarf = add([torus(0.24,0.06,segs=24,rings=10,at=(0,0,0.74)),box(0.11,0.05,0.34,at=(0.15,-0.30,0.58),rot=(12,-8,0))]) | mat("cloth",color=(0.82,0.26,0.26)) | smooth(50)
+arms = add([tube([(s*0.36,0,0.55),(s*0.62,-0.05,0.78),(s*0.74,-0.04,0.94)],r=0.022) for s in [-1,1]]) | mat("bark",color=(0.36,0.25,0.18))

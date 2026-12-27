@@ -1,0 +1,2 @@
+# 디딤돌
+slab = cyl(0.42,0.12,segs=14) | deform("noise",amount=0.07,scale=1.6,octaves=2,seed=5) | mat("granite",color=(0.70,0.67,0.61)) | smooth(45)

@@ -1,0 +1,7 @@
+# 회양목
+stems = add([tube([(0,0,-0.05),(0.18*cos(i*1.05),0.18*sin(i*1.05),0.31)],r=0.022) for i in range(6)]) | mat("bark",color=(0.42,0.31,0.24))
+canopy_0 = icosphere(1,subdiv=1) | scale(0.347,0.347,0.270) | move(0.000,0.000,0.406) | mat("canopy",color=(0.4,0.6,0.3)) | smooth(60)
+canopy_1 = icosphere(1,subdiv=1) | scale(0.347,0.347,0.270) | move(0.073,0.224,0.322) | mat("canopy",color=(0.4,0.6,0.3)) | smooth(60)
+canopy_2 = icosphere(1,subdiv=1) | scale(0.347,0.347,0.270) | move(-0.190,0.138,0.322) | mat("canopy",color=(0.4,0.6,0.3)) | smooth(60)
+canopy_3 = icosphere(1,subdiv=1) | scale(0.347,0.347,0.270) | move(-0.190,-0.138,0.322) | mat("canopy",color=(0.4,0.6,0.3)) | smooth(60)
+canopy_4 = icosphere(1,subdiv=1) | scale(0.347,0.347,0.270) | move(0.073,-0.224,0.322) | mat("canopy",color=(0.4,0.6,0.3)) | smooth(60)

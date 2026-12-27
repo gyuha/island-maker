@@ -1,0 +1,3 @@
+# 기와 한 칸: 암키와(오목) + 수키와(볼록). 경사 방향 = +y(위쪽), 폭 0.30, 길이 0.44
+pan = sheet([[(x*0.05-0.15, y, 0.035*((x-3)/3.0)*((x-3)/3.0) + (0.014 if y<0 else 0)) for x in range(7)] for y in [-0.24,-0.21,0.24]], t=0.018) | mat("giwa",color=(0.27,0.30,0.33),roughness=0.8) | smooth(40)
+cap = extrude2d([(0.075*cos(i*pi/8)+0.15, 0.075*sin(i*pi/8)*0.95+0.028) for i in range(9)] + [(0.055*cos(pi-i*pi/8)+0.15, 0.055*sin(pi-i*pi/8)*0.95+0.028) for i in range(9)], -0.23, 0.23, plane="xz") | mat("giwa",color=(0.24,0.27,0.30),roughness=0.8) | smooth(40)

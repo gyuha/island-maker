@@ -1,0 +1,4 @@
+# 다리 난간 기둥과 물속 말뚝
+pile = add([cyl(0.075,3.2,segs=10,at=(x,0,-1.5)) for x in [-0.68,0.68]]) | mat("wood",color=(0.38,0.27,0.18)) | smooth(40)
+post = add([box(0.09,0.09,0.72,at=(x,0,0.36)) for x in [-0.72,0.72]]) | mat("wood",color=(0.52,0.36,0.24))
+knob = add([sphere(0.065,segs=10,at=(x,0,0.76)) for x in [-0.72,0.72]]) | mat("wood",color=(0.46,0.31,0.20)) | smooth(60)

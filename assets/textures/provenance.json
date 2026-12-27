@@ -1,0 +1,226 @@
+{
+  "plaster": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Seamless texture map filling the entire frame edge to edge, flat orthographic view straight on, even diffuse light, no cast shadows, no perspective, no border, no text, stylized hand-painted 3D game texture with rich warm painterly detail and visible brush strokes. Off-white lime plaster wall of an old Korean hanok house, trowel marks, faint cream and grey stains, hairline cracks, small worn patches.",
+    "seed": 6477373,
+    "steps": 8,
+    "size": 768,
+    "sha256": "63b0dd9b9465413a42319f48efde4014796c098b3e4a498733422213351ee4e9"
+  },
+  "hwangto": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Seamless texture map filling the entire frame edge to edge, flat orthographic view straight on, even diffuse light, no cast shadows, no perspective, no border, no text, stylized hand-painted 3D game texture with rich warm painterly detail and visible brush strokes. Korean yellow-ochre mud wall (hwangto), dried clay with chopped straw fibers embedded, small cracks, uneven warm brown patches.",
+    "seed": 1296981,
+    "steps": 8,
+    "size": 768,
+    "sha256": "2315d6bef6de82b591d28523b921eae70ca145cff686f973280faf8fd126cf99"
+  },
+  "wood": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Seamless texture map filling the entire frame edge to edge, flat orthographic view straight on, even diffuse light, no cast shadows, no perspective, no border, no text, stylized hand-painted 3D game texture with rich warm painterly detail and visible brush strokes. Aged pine timber surface, long straight vertical wood grain running from top to bottom, a few knots and thin cracks, warm honey brown.",
+    "seed": 2261277,
+    "steps": 8,
+    "size": 768,
+    "sha256": "8dee2341a05dd911f256913e9b423551638152d42dc96289b591655fa3617e9a"
+  },
+  "giwa": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Seamless texture map filling the entire frame edge to edge, flat orthographic view straight on, even diffuse light, no cast shadows, no perspective, no border, no text, stylized hand-painted 3D game texture with rich warm painterly detail and visible brush strokes. Weathered dark blue-grey fired clay surface of a Korean roof tile, visible mottled lighter grey blotches, tiny pits, scratches, faint green-grey lichen spots.",
+    "seed": 8295271,
+    "steps": 8,
+    "size": 768,
+    "sha256": "22f874b9f1b03e0bd91c0bd53924da93827637cfb21b169969d5552e4202021e"
+  },
+  "thatch": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Seamless texture map filling the entire frame edge to edge, flat orthographic view straight on, even diffuse light, no cast shadows, no perspective, no border, no text, stylized hand-painted 3D game texture with rich warm painterly detail and visible brush strokes. Rice straw thatch roof seen from above, dense layers of golden dry straw stalks all running vertically from top to bottom, varied pale gold and brown strands.",
+    "seed": 8786535,
+    "steps": 8,
+    "size": 768,
+    "sha256": "751359acc08146b19dbb8cfd93dc955d430fc1f92eb6eba5ed9cabb0821b7158"
+  },
+  "shingle": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Seamless texture map filling the entire frame edge to edge, flat orthographic view straight on, even diffuse light, no cast shadows, no perspective, no border, no text, stylized hand-painted 3D game texture with rich warm painterly detail and visible brush strokes. Old split-wood shingles roof (Korean neowa), overlapping rough rectangular grey-brown pine boards in staggered horizontal rows, cracked grain.",
+    "seed": 1800177,
+    "steps": 8,
+    "size": 768,
+    "sha256": "bbef45167459c4cd679757e0fdf3838ebdf218249be27a31e5a8f1256d69fba4"
+  },
+  "granite": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Seamless texture map filling the entire frame edge to edge, flat orthographic view straight on, even diffuse light, no cast shadows, no perspective, no border, no text, stylized hand-painted 3D game texture with rich warm painterly detail and visible brush strokes. Rough hewn light grey granite block surface, speckled black and white mineral grains, chisel marks, soft worn stains.",
+    "seed": 12533044,
+    "steps": 8,
+    "size": 768,
+    "sha256": "3a6c7aedf049925b482d62ec623c7b6c2374e97d05ce74a01d0c333f9231ac23"
+  },
+  "basalt": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Seamless texture map filling the entire frame edge to edge, flat orthographic view straight on, even diffuse light, no cast shadows, no perspective, no border, no text, stylized hand-painted 3D game texture with rich warm painterly detail and visible brush strokes. Jeju island black volcanic basalt rock surface, dark charcoal grey, many small round pores and holes, rough texture.",
+    "seed": 9496218,
+    "steps": 8,
+    "size": 768,
+    "sha256": "9e457545f07fd43e6f5598282055d53af0065ec9cd8e61b8af7e26da94c3e09d"
+  },
+  "fieldstone": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Seamless texture map filling the entire frame edge to edge, flat orthographic view straight on, even diffuse light, no cast shadows, no perspective, no border, no text, stylized hand-painted 3D game texture with rich warm painterly detail and visible brush strokes. Korean traditional dry stone wall made of irregular rounded field stones in many sizes, warm grey and tan stones tightly packed, dark gaps between the stones.",
+    "seed": 16377963,
+    "steps": 8,
+    "size": 768,
+    "sha256": "ac570e643f3ac3c540e6f9c9749780407a52394b3812726fc44b055c2af08eaf"
+  },
+  "cliff": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Seamless texture map filling the entire frame edge to edge, flat orthographic view straight on, even diffuse light, no cast shadows, no perspective, no border, no text, stylized hand-painted 3D game texture with rich warm painterly detail and visible brush strokes. Natural weathered granite cliff rock surface, layered cracks, warm grey and beige, soft moss in crevices.",
+    "seed": 10392809,
+    "steps": 8,
+    "size": 768,
+    "sha256": "8e369b0b9f44828bf6b376cf462d2f0a034ec6aa80e799a288e168f71ab6c1d8"
+  },
+  "grass": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Seamless texture map filling the entire frame edge to edge, flat orthographic view straight on, even diffuse light, no cast shadows, no perspective, no border, no text, stylized hand-painted 3D game texture with rich warm painterly detail and visible brush strokes. Lush short meadow grass seen directly from above, many tiny overlapping blades, fresh spring green with yellow-green and darker green variation, tiny clovers.",
+    "seed": 644160,
+    "steps": 8,
+    "size": 768,
+    "sha256": "24f4b8c185df76f34f4777fc1156d6d616dcd8894dc953673fcae124edade04e"
+  },
+  "sand": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Seamless texture map filling the entire frame edge to edge, flat orthographic view straight on, even diffuse light, no cast shadows, no perspective, no border, no text, stylized hand-painted 3D game texture with rich warm painterly detail and visible brush strokes. Fine pale beige beach sand seen directly from above, gentle wind ripples, tiny shell fragments and small pebbles scattered.",
+    "seed": 8926059,
+    "steps": 8,
+    "size": 768,
+    "sha256": "aefcc99e9566ba202decd0af420c23bbd43e9200a57a2c5bd2c20d9a87edfd41"
+  },
+  "soil": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Seamless texture map filling the entire frame edge to edge, flat orthographic view straight on, even diffuse light, no cast shadows, no perspective, no border, no text, stylized hand-painted 3D game texture with rich warm painterly detail and visible brush strokes. Packed dirt village footpath seen directly from above, warm brown earth, small pebbles, faint footprints and cracks.",
+    "seed": 13593757,
+    "steps": 8,
+    "size": 768,
+    "sha256": "b78598767ef98ba31833de4b6a8c33e4cbf16f6978c5fb251624bee846262563"
+  },
+  "paving": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Seamless texture map filling the entire frame edge to edge, flat orthographic view straight on, even diffuse light, no cast shadows, no perspective, no border, no text, stylized hand-painted 3D game texture with rich warm painterly detail and visible brush strokes. Korean palace courtyard paving seen directly from above, irregular flat granite slabs (bakseok) of varied polygon shapes, light grey and beige, thin grass and dirt in the gaps.",
+    "seed": 12637767,
+    "steps": 8,
+    "size": 768,
+    "sha256": "ca236e4c75329469fcdcea709b83379c4e2f265f8be213d86a6e0cd495fab83e"
+  },
+  "dancheong": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Seamless texture map filling the entire frame edge to edge, flat orthographic view straight on, even diffuse light, no cast shadows, no perspective, no border, no text, stylized hand-painted 3D game texture with rich warm painterly detail and visible brush strokes. Korean temple dancheong painted pattern band, repeating lotus flowers and layered color stripes in jade green, vermilion red, cobalt blue, white and ochre yellow, symmetrical ornamental geometric pattern.",
+    "seed": 877086,
+    "steps": 8,
+    "size": 768,
+    "sha256": "f146e444c9d8ac90b4654097b93e4a78d1f7506c9024436ef26e4b0d4a3582b8"
+  },
+  "hanji": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Seamless texture map filling the entire frame edge to edge, flat orthographic view straight on, even diffuse light, no cast shadows, no perspective, no border, no text, stylized hand-painted 3D game texture with rich warm painterly detail and visible brush strokes. flat empty sheet of off-white handmade mulberry paper filling the whole frame, extreme macro scan, scattered long thin tangled plant fibers, tiny specks, blank paper, nothing drawn on it, even lighting",
+    "seed": 14568657,
+    "steps": 8,
+    "size": 768,
+    "sha256": "913cc799d7baba30321f5c7caddae2b052251cad572043d4be07177daf33a5fa"
+  },
+  "onggi": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Seamless texture map filling the entire frame edge to edge, flat orthographic view straight on, even diffuse light, no cast shadows, no perspective, no border, no text, stylized hand-painted 3D game texture with rich warm painterly detail and visible brush strokes. Glazed dark brown Korean onggi earthenware surface, glossy ash glaze with vertical drips, reddish brown and black mottling, finger swipe marks.",
+    "seed": 2708693,
+    "steps": 8,
+    "size": 768,
+    "sha256": "8f9eee4035c4b9713faa5531d1d81c02551a5c9b5458ebcf783795676baaa139"
+  },
+  "bark": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Seamless texture map filling the entire frame edge to edge, flat orthographic view straight on, even diffuse light, no cast shadows, no perspective, no border, no text, stylized hand-painted 3D game texture with rich warm painterly detail and visible brush strokes. Korean red pine tree bark, thick plated scales with deep vertical cracks, reddish orange-brown and dark grey.",
+    "seed": 3393218,
+    "steps": 8,
+    "size": 768,
+    "sha256": "62c197f59830338e0fd41c8e25586445b86e637191432d7cbebabcb68db9d49f"
+  },
+  "ondol": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Seamless texture map filling the entire frame edge to edge, flat orthographic view straight on, even diffuse light, no cast shadows, no perspective, no border, no text, stylized hand-painted 3D game texture with rich warm painterly detail and visible brush strokes. Traditional Korean ondol floor covered with oiled yellow hanji paper, large square sheets with overlapping seams, warm amber glossy surface.",
+    "seed": 4882167,
+    "steps": 8,
+    "size": 768,
+    "sha256": "c56bf7ee395998221bf123797642e4ea4163044f1eb7f3ed3563d3b05f87a6a7"
+  },
+  "leaf_broad": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Isolated on a completely flat solid pure blue #0000FF background, no shadow, no text, centered, filling most of the frame, stylized hand-painted 3D game foliage sprite, crisp edges. A dense clump of many small fresh green oval tree leaves on thin twigs, round cluster.",
+    "seed": 13412278,
+    "steps": 8,
+    "size": 768,
+    "sha256": "43904d9f9a85b94458eeaa409474dc0b00cd5bafd6071c4209c6b55a31c42c25"
+  },
+  "leaf_pine": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Isolated on a completely flat solid pure blue #0000FF background, no shadow, no text, centered, filling most of the frame, stylized hand-painted 3D game foliage sprite, crisp edges. A dense clump of Korean red pine needles, long dark green needle tufts radiating from twigs, flat horizontal cluster.",
+    "seed": 8815567,
+    "steps": 8,
+    "size": 768,
+    "sha256": "bd89db62c10657866437edf6027767b9afb815c6ec9828c8fdc7dc85f2412241"
+  },
+  "leaf_blossom": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Isolated on a completely flat solid pure blue #0000FF background, no shadow, no text, centered, filling most of the frame, stylized hand-painted 3D game foliage sprite, crisp edges. A dense clump of pale pink cherry blossoms with a few buds on thin dark twigs, round cluster.",
+    "seed": 6851474,
+    "steps": 8,
+    "size": 768,
+    "sha256": "deeca3d1ace2cf78a5019e16715c18086cc0ef2580601aa7d233c8e623a8a16b"
+  },
+  "leaf_maple": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Isolated on a completely flat solid pure blue #0000FF background, no shadow, no text, centered, filling most of the frame, stylized hand-painted 3D game foliage sprite, crisp edges. A dense clump of vivid red Korean maple leaves with pointed seven lobes on thin twigs, round cluster.",
+    "seed": 8376447,
+    "steps": 8,
+    "size": 768,
+    "sha256": "64062eef1bb311f9bbc8d9021407b5baf038f9efcb507fb4a8be912670f5ad90"
+  },
+  "leaf_ginkgo": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Isolated on a completely flat solid pure blue #0000FF background, no shadow, no text, centered, filling most of the frame, stylized hand-painted 3D game foliage sprite, crisp edges. A dense clump of bright golden yellow fan-shaped ginkgo leaves on thin twigs, round cluster.",
+    "seed": 2782788,
+    "steps": 8,
+    "size": 768,
+    "sha256": "96778204ae6133cf17efa3de602b15907a7e0a1a6bc85bdab0fe083b9d1a47f0"
+  },
+  "leaf_willow": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Isolated on a completely flat solid pure blue #0000FF background, no shadow, no text, centered, filling most of the frame, stylized hand-painted 3D game foliage sprite, crisp edges. Many long thin drooping weeping willow branches hanging straight down with narrow light green leaves.",
+    "seed": 16729982,
+    "steps": 8,
+    "size": 768,
+    "sha256": "5b545755f092f197c397b0fbaadca5a78578d0e5e896c12848479acd83f28eb1"
+  },
+  "leaf_bamboo": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Isolated on a completely flat solid pure blue #0000FF background, no shadow, no text, centered, filling most of the frame, stylized hand-painted 3D game foliage sprite, crisp edges. A cluster of long slender pointed green bamboo leaves on thin green stems.",
+    "seed": 5998583,
+    "steps": 8,
+    "size": 768,
+    "sha256": "649ac6ab331f0baf63470fedf3fbb4d005c102d7a7a69a9577645a5744cada8e"
+  },
+  "minhwa_tiger": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Korean Joseon folk painting (minhwa) of a funny friendly tiger sitting under a pine tree with a magpie on a branch, muted mineral pigments on aged hanji paper, flat naive style, no text.",
+    "seed": 813909,
+    "steps": 8,
+    "size": 768,
+    "sha256": "94f1eda3ed51ede5aafda8eb38118cd36cf7bf2971772380d0f648da5fc45eff"
+  },
+  "minhwa_sun": {
+    "model": "qwen_image_2.1_turbo_q6p.ckpt",
+    "prompt": "Korean royal folding screen painting Irworobongdo, red sun and white moon over five stylized blue-green mountain peaks, two waterfalls, red pine trees, stylized waves, mineral pigments, symmetrical, no text.",
+    "seed": 5936561,
+    "steps": 8,
+    "size": 768,
+    "sha256": "40c863b6889e2c7081a768471d9b99ea1fdf53bcfe8eea5b0adca80342265f7f"
+  }
+}

@@ -1,0 +1,6 @@
+# 모닥불
+_s = icosphere(0.13,subdiv=2) | deform("noise",amount=0.05,scale=3,seed=2) | scale(1.2,0.9,0.8)
+ring = union([_s | move(0.46,0,0.05) | rot(0,0,i*40) for i in range(9)]) | mat("granite",color=(0.55,0.53,0.50)) | smooth(60)
+logs = union([cyl(0.055,0.72,segs=9) | rot(0,52,0) | move(0.17,0,0.22) | rot(0,0,i*72) for i in range(5)]) | mat("bark",color=(0.40,0.27,0.18)) | smooth(40)
+fire = union([cone(0.17,0.01,0.72,segs=9,at=(0,0,0.42)),cone(0.11,0.01,0.48,segs=8,at=(0.13,0.05,0.32),rot=(0,14,0)),cone(0.11,0.01,0.46,segs=8,at=(-0.12,-0.05,0.32),rot=(0,-14,0))]) | mat("fire",color=(1.0,0.50,0.12),emissive=(1.0,0.40,0.07)) | smooth(60)
+core = cone(0.09,0.01,0.42,segs=8,at=(0,-0.06,0.27)) | mat("fire2",color=(1.0,0.84,0.36),emissive=(1.0,0.75,0.25)) | smooth(60)

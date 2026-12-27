@@ -1,0 +1,3 @@
+# 나무다리 한 칸 (길이 0.5 = y축, 폭 1.5)
+planks = add([box(1.5,0.155,0.055,at=(0.012*sin(i*5),-0.167+i*0.167,0.0)) for i in range(3)]) | bevel(vertical,0.008) | mat("wood",color=(0.62,0.45,0.30))
+beams = add([box(0.10,0.52,0.12,at=(x,0,-0.085)) for x in [-0.55,0.55]]) | mat("wood",color=(0.42,0.29,0.19))

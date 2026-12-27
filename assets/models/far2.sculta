@@ -1,0 +1,2 @@
+# 먼바다 섬 2 (다도해)
+isle = icosphere(10,subdiv=4) | scale(1.5,1.1,1.55) | deform("noise",amount=3.4,scale=0.11,octaves=5,seed=26) | cut(box(200,200,60,at=(0,0,-30.4))) | mat("far",color=(0.23,0.33,0.27)) | smooth(50)

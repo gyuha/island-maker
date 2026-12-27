@@ -1,0 +1,5 @@
+# 등잔과 방석
+stand = add([cyl(0.13,0.04,segs=18,at=(0.55,0,0.02)),cyl(0.018,0.55,segs=8,at=(0.55,0,0.30)),cyl(0.07,0.03,segs=16,at=(0.55,0,0.58))]) | mat("bronze",color=(0.62,0.46,0.24),metallic=0.5)
+flame = cone(0.03,0.004,0.12,segs=10,at=(0.55,0,0.67)) | mat("glow",color=(1.0,0.76,0.36),emissive=(1,0.7,0.3))
+cushion = box(0.62,0.62,0.10,at=(0,0,0.05)) | bevel(all,0.04,segs=2) | mat("cloth",color=(0.28,0.42,0.62)) | smooth(50)
+trim = box(0.40,0.40,0.012,at=(0,0,0.103)) | mat("cloth",color=(0.96,0.88,0.62))
