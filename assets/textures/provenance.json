@@ -121,11 +121,11 @@
   },
   "hanji": {
     "model": "qwen_image_2.1_turbo_q6p.ckpt",
-    "prompt": "Seamless texture map filling the entire frame edge to edge, flat orthographic view straight on, even diffuse light, no cast shadows, no perspective, no border, no text, stylized hand-painted 3D game texture with rich warm painterly detail and visible brush strokes. Warm white Korean hanji mulberry paper, long tangled fibers visible, soft cream tone, slightly translucent.",
+    "prompt": "Seamless texture map filling the entire frame edge to edge, flat orthographic view straight on, even diffuse light, no cast shadows, no perspective, no border, no text, stylized hand-painted 3D game texture with rich warm painterly detail and visible brush strokes. flat empty sheet of off-white handmade mulberry paper filling the whole frame, extreme macro scan, scattered long thin tangled plant fibers, tiny specks, blank paper, nothing drawn on it, even lighting",
     "seed": 14568657,
     "steps": 8,
     "size": 768,
-    "sha256": "a21e4533839f75e3075bcf1151d5c8fe648bd85dd4fdee5b4f76a0969c6809bc"
+    "sha256": "913cc799d7baba30321f5c7caddae2b052251cad572043d4be07177daf33a5fa"
   },
   "onggi": {
     "model": "qwen_image_2.1_turbo_q6p.ckpt",

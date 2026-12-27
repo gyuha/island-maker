@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { G } from './uniforms.js';
 
 const VS = 'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}';
-const pass = (fs, uniforms, defines) => new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: fs, uniforms, defines, depthTest: false, depthWrite: false });
+const pass = (fs, uniforms) => new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: fs, uniforms, depthTest: false, depthWrite: false });
 const U = v => ({ value: v });
 
 export const FILTERS = ['자연', '수채화', '수묵화', '옛 필름', '달밤'];
@@ -11,7 +11,7 @@ export const FILTERS = ['자연', '수채화', '수묵화', '옛 필름', '달�
 export class Pipeline {
   constructor(canvas) {
     const r = this.r = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: false });
-    r.outputColorSpace = THREE.LinearSRGBColorSpace; r.toneMapping = THREE.NoToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.info.autoReset = false;
+    r.outputColorSpace = THREE.LinearSRGBColorSpace; r.toneMapping = THREE.NoToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.info.autoReset = false;
     this.quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); this.quad.frustumCulled = false; this.qs = new THREE.Scene(); this.qs.add(this.quad); this.qc = new THREE.Camera();
     this.dof = .62; this.filter = 0; this.focus = 30; this.scale = 1;
     const tex = U(null), px = U(new THREE.Vector2()), depth = U(null), proj = U(new THREE.Matrix4()), inv = U(new THREE.Matrix4()), nf = U(new THREE.Vector2(.3, 700));
@@ -34,7 +34,7 @@ export class Pipeline {
       up: pass(`varying vec2 vUv;uniform sampler2D tMap,tLow;uniform vec2 uPx;
         void main(){vec3 s=vec3(0.);for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++){float w=(x==0?2.:1.)*(y==0?2.:1.);s+=texture2D(tLow,vUv+vec2(x,y)*uPx).rgb*w;}gl_FragColor=vec4(texture2D(tMap,vUv).rgb+s/16.*.85,1.);}`, { tMap: tex, tLow: U(null), uPx: px }),
       dof: pass(`varying vec2 vUv;uniform sampler2D tMap;uniform vec2 uPx;uniform float uFocus,uDof;${DEPTH}
-        float coc(vec2 u){float z=linZ(u),d=(z-uFocus)/max(z,uFocus*.35);float c=smoothstep(.10,.85,abs(d))*(d>0.?1.:1.15);c=max(c,smoothstep(.60,1.05,abs(u.y-.46)*2.)*.75);return clamp(c*uDof,0.,1.);}
+        float coc(vec2 u){float z=linZ(u),d=(z-uFocus)/max(z,uFocus*.35);float c=smoothstep(.10,.85,abs(d))*(d>0.?1.:1.15);c=max(c,smoothstep(.72,1.15,abs(u.y-.46)*2.)*.6);return clamp(c*uDof,0.,1.);}
         void main(){float c0=coc(vUv),R=c0*uPx.y*17.;vec4 s=vec4(texture2D(tMap,vUv).rgb,1.);float asp=uPx.x/uPx.y,rn=fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00583))))*.9;
         if(c0>.02)for(int i=1;i<36;i++){float fi=float(i),r=sqrt(fi/36.),a=fi*2.39996+rn;vec2 o=vec2(cos(a)*asp,sin(a))*r*R;vec2 u=vUv+o;float c=coc(u);float w=clamp(c*1.2/max(r*c0,.05),0.,1.);w=max(w,step(linZ(vUv)-.5,linZ(u))*.0);vec3 k=texture2D(tMap,u).rgb;w*=1.+min(max(k.r,k.g)*.35,2.);s+=vec4(k*w,w);}
         gl_FragColor=vec4(s.rgb/s.a,c0);}`, { tMap: tex, tDepth: depth, uPx: px, uFocus: U(30), uDof: U(.6), uNF: nf }),
@@ -44,8 +44,8 @@ export class Pipeline {
         float lum(vec3 c){return dot(c,vec3(.25,.65,.10));}
         void main(){vec2 u=vUv;vec3 c=base(u);
         if(uFilter>.5&&uFilter<2.5){float R=uFilter<1.5?3.5:4.5;vec3 best=c;float bv=1e9;for(int q=0;q<4;q++){vec2 d=vec2(q==0||q==2?-1.:1.,q<2?-1.:1.);vec3 m=vec3(0.),s=vec3(0.);for(int i=0;i<3;i++)for(int j=0;j<3;j++){vec3 k=tone(base(u+d*vec2(i,j)*uPx*R*.5));m+=k;s+=k*k;}m/=9.;s=abs(s/9.-m*m);float v=s.r+s.g+s.b;if(v<bv){bv=v;best=m;}}c=best;}
-        else{c+=texture2D(tBloom,u).rgb*(.075+.05*uNight);c=tone(c);}
-        float l=lum(c);c=mix(vec3(l),c,1.14);c=mix(c,c*vec3(1.035,1.0,.955)+vec3(.012,.004,0.),.8);c=mix(c,smoothstep(vec3(-.02),vec3(1.02),c),.35);c+=vec3(-.006,.0,.012)*(1.-l);
+        else{c+=texture2D(tBloom,u).rgb*(.038+.05*uNight);c=tone(c);}
+        float l=lum(c);c=mix(vec3(l),c,1.14);c=mix(c,c*vec3(1.035,1.0,.955)+vec3(.006,.002,0.),.8);c=mix(c,smoothstep(vec3(-.01),vec3(1.0),c),.42);c+=vec3(-.006,.0,.012)*(1.-l);
         if(uFilter>.5&&uFilter<1.5){float p=texture2D(uNoise,u*vec2(5.,3.)).g*.5+texture2D(uNoise,u*vec2(19.,11.)).r*.5;vec3 e=tone(base(u+uPx*1.5))-tone(base(u-uPx*1.5));c=mix(c,vec3(1.,.985,.94),.10+.16*p);c-=clamp(length(e)*.35,0.,.22);c=floor(c*14.+p)/14.*.35+c*.65;}
         else if(uFilter>1.5&&uFilter<2.5){float k=lum(tone(base(u))),e=length(tone(base(u+uPx*vec2(1.5,0.)))-tone(base(u-uPx*vec2(1.5,0.))))+length(tone(base(u+uPx*vec2(0.,1.5)))-tone(base(u-uPx*vec2(0.,1.5))));float p=texture2D(uNoise,u*vec2(4.,2.5)).r,f=texture2D(uNoise,u*vec2(23.,13.)).g;float ink=smoothstep(.02,.92,k+(p-.5)*.18);ink=floor(ink*6.+f*.9)/6.*.5+ink*.5;ink-=smoothstep(.12,.55,e)*.6;vec3 paper=vec3(.955,.925,.855)-f*.035;vec3 red=c.r>c.g*1.55?c:vec3(-1.);c=mix(vec3(.10,.10,.115),paper,clamp(ink,0.,1.));if(red.r>0.)c=mix(c,red,.45);}
         else if(uFilter>2.5&&uFilter<3.5){c=mix(c,vec3(lum(c))*vec3(1.12,.98,.78),.55);c=c*.86+.07;c+=(fract(sin(dot(gl_FragCoord.xy+uTime*7.,vec2(12.98,78.23)))*43758.5)-.5)*.07;}

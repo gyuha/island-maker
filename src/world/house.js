@@ -26,7 +26,7 @@ export function blocksOf(o) {
 }
 export const footprint = o => { const B = blocksOf(o); let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (const b of B) { x0 = Math.min(x0, b.x - b.w / 2); x1 = Math.max(x1, b.x + b.w / 2); z0 = Math.min(z0, b.z - b.d / 2); z1 = Math.max(z1, b.z + b.d / 2); } return { x0, x1, z0, z1, cx: (x0 + x1) / 2, cz: (z0 + z1) / 2, w: x1 - x0, d: z1 - z0 }; };
 const floorH = (S, i) => i ? S.H * .80 : S.H;
-export const eaveTop = o => { const S = STYLES[o.style]; let y = S.base; for (let i = 0; i < o.floors; i++) y += floorH(S, i) + (i ? .62 : 0); return y; };
+export const eaveTop = o => { const S = STYLES[o.style]; let y = S.base; for (let i = 0; i < o.floors; i++) y += floorH(S, i) + (i ? .62 : 0); return y + (S.bracket ? .34 : .04); };
 
 /** 지붕 한 채: 면마다 (s: 처마를 따라, t: 처마0→마루1) 좌표를 준다 */
 function roofOf(S, b, top, opt = {}) {
@@ -59,7 +59,7 @@ const place = (x, y, z, ry = 0, sx = 1, sy = sx, sz = sx) => M().makeRotationY(r
 export function buildHouse(o) {
   const S = STYLES[o.style], v = S.vars[o.v % 4], R = makeRng(o.seed), out = [], mesh = new Mesher(), B = blocksOf(o), wallC = col(v.wall), wood = v.wood, lit = o.lit !== false, lamps = [], doors = [], solids = [], WOOD = [.36 * wood[0], .20 * wood[1], .115 * wood[2]], sfx = lit ? '#lit' : '';
   const put = (k, m, c) => out.push({ k, m, c }), inside = (x, z, m, skip) => B.some((b, i) => i !== skip && !b.hex && Math.abs(x - b.x) < b.w / 2 - m && Math.abs(z - b.z) < b.d / 2 - m);
-  const top = eaveTop(o), roofs = [], roofC = Array.isArray(v.roof) ? v.roof : null;
+  const RB = S.bracket ? .34 : .04, top = eaveTop(o), roofs = [], roofC = Array.isArray(v.roof) ? v.roof : null;
 
   B.forEach((b, bi) => {
     // 기단
@@ -71,7 +71,7 @@ export function buildHouse(o) {
     for (let f = 0; f < o.floors; f++) {
       const inset = f * .55, W = b.w - inset * 2, D = b.d - inset * 2, H = floorH(S, f), last = f === o.floors - 1, fb = { ...b, w: W, d: D };
       storey(fb, bi, y, H, f); y += H;
-      if (!last) { const run = Math.min(W, D) / 2 + S.over, sk = clamp((S.over * .86 + .55) / run, .1, .8), r = roofOf(S, fb, y, { skirt: sk, shrink: .86 }); roofs.push(r); y += .62; } else roofs.push(roofOf(S, fb, y));
+      if (!last) { const run = Math.min(W, D) / 2 + S.over, sk = clamp((S.over * .86 + .55) / run, .1, .8), r = roofOf(S, fb, y + RB, { skirt: sk, shrink: .86 }); roofs.push(r); y += .62; } else roofs.push(roofOf(S, fb, y + RB));
     }
   });
   const main = roofs.slice(); roofs.forEach((r, i) => S.roof === 'thatch' ? thatch(r) : cover(r, i));
@@ -86,19 +86,20 @@ export function buildHouse(o) {
       for (let i = 0; i <= n; i++) {
         if (i === n && !b.hex && si % 2) continue; if (b.hex && i === n) continue; const [x, z] = P(-sd.len / 2 + i * bay); if (inside(x, z, .1, bi)) continue; if (!b.hex && si % 2 && i === 0) continue;
         put('kit_column', place(x, y, z, 0, S.guard ? 1.15 : 1, H, S.guard ? 1.15 : 1), wood); if (!f) put('kit_base', place(x, y - .13, z, R() * 3, S.guard ? 1.15 : .95), S.foot === 'basalt' ? [.35, .34, .34] : [1, 1, 1]);
-        if (S.bracket) put('kit_bracket', place(x, y + H - .02, z, sd.a, .88));
+        if (S.bracket) put('kit_bracket', place(x, y + H + .03, z, sd.a, .80));
       }
       for (let i = 0; i < n; i++) {
         const s = -sd.len / 2 + (i + .5) * bay, [x, z] = P(s); if (inside(x, z, -.05, bi)) continue; const inn = bay - .16;
         mesh.box(S.bracket ? 'dancheong' : 'wood', S.bracket ? [.62, .60, .50] : WOOD, x, y + H - .12, z, bay, .24, .17, sd.a, S.bracket ? 1.4 : .9);
-        if (S.bracket && bay > 1.3) put('kit_bracket', place(x, y + H - .02, z, sd.a, .72));
+        if (S.bracket) mesh.box('hwangto', [.50, .30, .20], x, y + H + .16, z, bay, .36, .08, sd.a, .8);
+        if (S.bracket && bay > 1.3) put('kit_bracket', place(x, y + H + .03, z, sd.a, .66));
         if (open) { const door = si === 0 && Math.abs(i - mid) < .6; if (!(S.stilt && f === 0 && o.floors > 1) && !door) { put('kit_rail', place(x + nx * .02, y + .02, z + nz * .02, sd.a, inn, 1, 1), wood); solids.push([...P(s - bay / 2), ...P(s + bay / 2), f]); } continue; }
         const isDoor = !f && front && Math.abs(i - Math.round(mid)) < .1 && bay > 1.3, win = !isDoor && bay > 1.15 && (front || f || (si === 2 ? i % 2 === 0 : Math.abs(i - Math.floor(mid)) < .1));
         wall(x, z, sd.a, inn, y, H - .22, isDoor ? 'door' : win ? 'win' : 'solid', front, f);
         if (isDoor) { const [ax, az] = P(s - bay / 2), [bx, bz] = P(s - .62), [cx, cz] = P(s + .62), [dx, dz] = P(s + bay / 2); solids.push([ax, az, bx, bz, f], [cx, cz, dx, dz, f]); } else solids.push([...P(s - bay / 2), ...P(s + bay / 2), f]);
       }
     });
-    if (S.bracket && !b.hex) for (const sx of [-1, 1]) for (const sz of [-1, 1]) if (!inside(b.x + sx * b.w / 2, b.z + sz * b.d / 2, .1, bi)) put('kit_bracket', place(b.x + sx * b.w / 2, y + H - .02, b.z + sz * b.d / 2, Math.atan2(sx, sz), 1.05));
+    if (S.bracket && !b.hex) for (const sx of [-1, 1]) for (const sz of [-1, 1]) if (!inside(b.x + sx * b.w / 2, b.z + sz * b.d / 2, .1, bi)) put('kit_bracket', place(b.x + sx * b.w / 2, y + H + .03, b.z + sz * b.d / 2, Math.atan2(sx, sz), .92));
     if (!f && !bi) furnish(b, y);
   }
   function wall(x, z, a, len, y, H, kind, front, f) {
@@ -111,7 +112,7 @@ export function buildHouse(o) {
       const w = 1.46, h = Math.min(2.06, H), side = (len - w) / 2; if (side > .03) for (const q of [-1, 1]) fill(q * (w / 2 + side / 2), H / 2, side, H); if (H > h + .03) fill(0, (H + h) / 2, w, H - h);
       put('kit_doorframe', place(x, y, z, a, 1, h / 2.06, 1), wood); const leaf = o.style === "neowa" ? 'kit_plankdoor' : 'kit_doorleaf'; doors.push({ x, y, z, a, sy: h / 2.06, k: leaf + sfx, c: wood });
       const sx = x + nx * .82, sz = z + nz * .82; if (S.base > .55) put('kit_stair', place(x + nx * .92, 0, z + nz * .92, a, 1, S.base / .48, 1)); else { mesh.box('wood', [.50 * wood[0], .32 * wood[1], .19 * wood[2]], x + nx * .36, y + .04, z + nz * .36, Math.min(len + .1, 3.2), .08, .60, a, .9); put('kit_step', place(sx, y - S.base, sz, a, 1, Math.max(.8, S.base / .30), 1)); }
-      for (const q of [-1, 1]) { const lx = x + nz * q * .98 + nx * .50, lz = z - nx * q * .98 + nz * .50; put('kit_lantern' + sfx, place(lx, y + H - .02, lz, a, .82)); if (lit) lamps.push([lx, y + H - .35, lz, 5.2, 1.05, .56, .28]); }
+      for (const q of [-1, 1]) { const lx = x + nz * q * .98 + nx * .50, lz = z - nx * q * .98 + nz * .50; put('kit_lantern' + sfx, place(lx, y + H - .26, lz, a, .82)); if (lit) lamps.push([lx, y + H - .6, lz, 5.2, 1.05, .56, .28]); }
       if (S.bracket) put('kit_bell', place(x + nx * S.over * .9 + nz * len, y + H + .02, z + nz * S.over * .9 - nx * len, a, 1.2)); return;
     }
     if (low) { at(0, low / 2, len, low, S.foot, S.foot === 'granite' ? [.55, .50, .43] : [.50, .44, .36], .18, 0, .7); at(0, low + .05, len, .10, 'wood', WOOD, .16); }

@@ -27,7 +27,7 @@ export function patch(mat, opt = {}) {
       #ifdef USE_INSTANCING
       wp_=instanceMatrix*wp_;wn_=mat3(instanceMatrix)*wn_;
       #endif
-      vWp=(modelMatrix*wp_).xyz;vWn=normalize(mat3(modelMatrix)*wn_);`);
+      vWp=(modelMatrix*wp_).xyz;vWn=mat3(modelMatrix)*wn_;vWn/=max(length(vWn),1e-5);`);
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
       varying vec3 vWp;varying vec3 vWn;uniform vec3 uMean;${GLSL_COMMON}${GLSL_LAMPS}${opt.fHead || ''}`)
       .replace('#include <map_fragment>', opt.map || `#ifdef USE_MAP
@@ -39,7 +39,7 @@ export function patch(mat, opt = {}) {
       diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.86,.90,.97),sn*${(opt.snowK ?? .94).toFixed(2)});roughnessFactor=mix(roughnessFactor,.9,sn);}`}
       diffuseColor.rgb*=1.-uRain*.22;roughnessFactor=mix(roughnessFactor,roughnessFactor*.55,uRain);
       totalEmissiveRadiance+=diffuseColor.rgb*lampLight(vWp,normalize(vWn));${opt.fEnd || ''}`)
-      .replace('#include <fog_fragment>', 'gl_FragColor.rgb=fogged(gl_FragColor.rgb,vWp);')
+      .replace('#include <fog_fragment>', 'gl_FragColor.rgb=fogged(gl_FragColor.rgb,vWp);if(!(dot(gl_FragColor.rgb,vec3(1.))<1e4))gl_FragColor.rgb=vec3(.1);')
       .replace('#include <opaque_fragment>', `${opt.fOut || ''}\n#include <opaque_fragment>`);
   };
   mat.customProgramCacheKey = () => (opt.key || mat.name) + JSON.stringify([opt.mean, opt.texK]);

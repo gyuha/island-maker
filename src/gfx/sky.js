@@ -9,8 +9,8 @@ const KEYS = [
   [5, [.36, .38, .66], [.23, .27, .47], [.035, .055, .180], [.24, .20, .36], [.45, .28, .34]],
   [6.4, [3.0, 1.55, .90], [.52, .50, .64], [.14, .24, .48], [.98, .68, .54], [1.4, .78, .46]],
   [9, [4.3, 3.35, 2.30], [.66, .74, .92], [.11, .29, .60], [.70, .80, .88], [1.0, .82, .58]],
-  [13, [4.7, 4.0, 3.05], [.68, .78, .96], [.085, .26, .60], [.60, .76, .90], [.85, .78, .62]],
-  [16, [5.1, 3.70, 2.25], [.64, .72, .92], [.080, .24, .58], [.74, .80, .84], [1.15, .88, .58]],
+  [13, [4.9, 4.2, 3.2], [.56, .66, .84], [.085, .26, .58], [.66, .76, .84], [.85, .78, .62]],
+  [16, [5.6, 3.85, 2.20], [.48, .56, .76], [.12, .27, .50], [.88, .76, .62], [1.15, .82, .50]],
   [17.6, [5.0, 2.65, 1.20], [.58, .58, .78], [.10, .21, .50], [1.00, .74, .54], [1.7, .92, .46]],
   [18.9, [2.7, 1.10, .62], [.44, .40, .62], [.12, .14, .36], [.92, .50, .42], [1.6, .64, .34]],
   [20, [.46, .42, .72], [.26, .28, .52], [.040, .060, .210], [.30, .22, .42], [.5, .26, .32]],
@@ -64,7 +64,7 @@ export class Sky {
     // 낮에는 해, 밤에는 달이 빛을 준다. 길이 넘어가는 동안 방향이 튀지 않도록 고도만 접는다
     const day = clamp((h - 5.4) / 13.8), az = lerp(-2.05, .72, day), el = Math.sin(clamp(day, .07, .93) * Math.PI) * .92 + .10;
     const sd = new THREE.Vector3(Math.cos(az) * Math.cos(el), Math.sin(el), -Math.sin(az) * Math.cos(el)).normalize(), md = new THREE.Vector3(-.42, .62, -.52).normalize(); G.uSunDir.value.copy(sd.lerp(md, night).normalize());
-    G.uNight.value = night; G.uRain.value = wet * (1 - wint); G.uCloud.value = lerp(.42, 1.15, wet); G.uWind.value = 1 + wet * 1.1; G.uFogDen.value = lerp(.0052, .0092, wet);
+    G.uNight.value = night; G.uRain.value = wet * (1 - wint); G.uCloud.value = lerp(.42, 1.15, wet); G.uWind.value = 1 + wet * 1.1; G.uFogDen.value = lerp(.0030, .0062, wet);
     this.sun.color.copy(G.uSunCol.value); this.sun.intensity = .92; this.hemi.color.copy(G.uAmb.value); this.hemi.groundColor.setRGB(amb[0] * .50, amb[1] * .47, amb[2] * .38); this.hemi.intensity = 1.65;
     // 그림자 상자는 보는 곳을 따라가되 텍셀 단위로만 움직여 떨림을 막는다
     const q = 52 / 4096 * 8, tx = Math.round(focus.x / q) * q, tz = Math.round(focus.z / q) * q; this.sun.target.position.set(tx, 0, tz); this.sun.position.copy(G.uSunDir.value).multiplyScalar(90).add(this.sun.target.position);
