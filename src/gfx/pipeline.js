@@ -18,7 +18,7 @@ export class Pipeline {
     const DEPTH = 'uniform sampler2D tDepth;uniform vec2 uNF;float linZ(vec2 u){float z=texture2D(tDepth,u).r*2.-1.;return 2.*uNF.x*uNF.y/(uNF.y+uNF.x-z*(uNF.y-uNF.x));}';
     this.m = {
       ao: pass(`varying vec2 vUv;uniform mat4 uProj,uInv;uniform vec2 uPx;${DEPTH}
-        vec3 pos(vec2 u){float z=linZ(u);vec4 p=uInv*vec4(u*2.-1.,1.,1.);vec3 d=p.xyz/p.w;return d*(z/-d.z);}
+        vec3 pos(vec2 u){vec2 q=vec2(textureSize(tDepth,0));u=(floor(u*q)+.5)/q;float z=linZ(u);vec4 p=uInv*vec4(u*2.-1.,1.,1.);vec3 d=p.xyz/p.w;return d*(z/-d.z);}
         void main(){vec3 p=pos(vUv);if(-p.z>220.){gl_FragColor=vec4(1.);return;}
         vec3 a=pos(vUv+vec2(uPx.x,0.))-p,b=p-pos(vUv-vec2(uPx.x,0.)),c=pos(vUv+vec2(0.,uPx.y))-p,e=p-pos(vUv-vec2(0.,uPx.y));
         vec3 n=normalize(cross(abs(a.z)<abs(b.z)?a:b,abs(c.z)<abs(e.z)?c:e));

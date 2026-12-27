@@ -57,7 +57,7 @@ export class Ground {
         vec2 wv(vec2 p,float s,vec2 d){vec2 q=p*s+d*uTime;float e=.012;float a=texture2D(uNoise,q).r;return vec2(texture2D(uNoise,q+vec2(e,0.)).r-a,texture2D(uNoise,q+vec2(0.,e)).r-a)/e;}
         void main(){vec2 p=vWp.xz,uv=(p+${HALF.toFixed(1)})/${(CELL * N).toFixed(2)};bool inb=uv.x>0.&&uv.y>0.&&uv.x<1.&&uv.y<1.;float hy=inb?texture2D(uHeight,uv).r:-6.5,sh=inb?texture2D(uShore,uv).r:12.;float edge=inb?smoothstep(0.,.10,min(min(uv.x,uv.y),min(1.-uv.x,1.-uv.y))):0.;hy=mix(-6.5,hy,edge);sh=mix(12.,sh,edge);
         float dep=max(vWp.y-hy,0.);vec3 V=cameraPosition-vWp;float dist=length(V);V/=dist;float far=smoothstep(30.,170.,dist);
-        vec2 g=wv(p,.055,vec2(.010,.006))*.030+wv(p,.16,vec2(-.016,.012))*.017*(1.-far*.6)+wv(p,.52,vec2(.03,.025))*.012*(1.-far);g*=.8+.7*uRain;vec3 N=normalize(vec3(-g.x,.32+far*.25,-g.y));
+        vec2 g=wv(p,.055,vec2(.010,.006))*.019*(1.-far*.5)+wv(p,.16,vec2(-.016,.012))*.013*(1.-far*.6)+wv(p,.52,vec2(.03,.025))*.012*(1.-far);g*=.8+.7*uRain;vec3 N=normalize(vec3(-g.x,.32+far*.25,-g.y));
         float sw=texture2D(uNoise,p*.012+uTime*.001).r;vec3 shal=vec3(.085,.400,.360),mid=vec3(.018,.195,.225),deep=vec3(.010,.070,.120);vec3 c=mix(shal,mid,smoothstep(.25,2.4,dep+(sw-.5)*1.2));c=mix(c,deep,smoothstep(2.2,6.2,dep+(sw-.5)*2.6));
         c*=(uAmb*1.05+uSunCol*.26*max(uSunDir.y,.15));c+=shal*uSunCol*.035*pow(max(dot(V,-normalize(uSunDir+N*.6)),0.),3.);
         float F=.025+.72*pow(1.-max(dot(N,V),0.),4.6);vec3 R=reflect(-V,N);R.y=abs(R.y);c=mix(c,skyBase(R),clamp(F,0.,.82));
