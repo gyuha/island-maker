@@ -39,7 +39,7 @@ export function patch(mat, opt = {}) {
       diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.86,.90,.97),sn*${(opt.snowK ?? .94).toFixed(2)});roughnessFactor=mix(roughnessFactor,.9,sn);}`}
       diffuseColor.rgb*=1.-uRain*.22;roughnessFactor=mix(roughnessFactor,roughnessFactor*.55,uRain);
       totalEmissiveRadiance+=diffuseColor.rgb*lampLight(vWp,normalize(vWn));${opt.fEnd || ''}`)
-      .replace('#include <fog_fragment>', 'gl_FragColor.rgb=fogged(gl_FragColor.rgb,vWp);if(!(dot(gl_FragColor.rgb,vec3(1.))<1e4))gl_FragColor.rgb=vec3(.1);')
+      .replace('#include <fog_fragment>', 'gl_FragColor.rgb=sane(fogged(gl_FragColor.rgb,vWp));')
       .replace('#include <opaque_fragment>', `${opt.fOut || ''}\n#include <opaque_fragment>`);
   };
   mat.customProgramCacheKey = () => (opt.key || mat.name) + JSON.stringify([opt.mean, opt.texK]);
@@ -57,7 +57,7 @@ export function material(cls, lit = false) {
   const opt = { key, mean: tex ? Assets.mean(tex) : undefined, texK: pic ? 1 : { onggi: .55, paint_r: .35, dan_g: .3, dan_r: .3, dan_b: .3, brick: .6 }[cls] };
   if (cls === 'hanji') opt.fEnd = lit ? 'totalEmissiveRadiance+=vec3(1.,.66,.30)*(uNight*1.75+.03)*(.75+.5*diffuseColor.g);' : '';
   if (cls === 'glow') { opt.vHead = 'attribute float glow;varying float vGlow;'; opt.vBegin = 'vGlow=glow;'; opt.fHead = 'varying float vGlow;'; opt.snow = false; opt.fEnd = 'totalEmissiveRadiance+=diffuseColor.rgb*vGlow*mix(.32,1.25,uNight)*(.93+.07*sin(uTime*7.+vWp.x*5.));'; }
-  if (cls === 'fur') opt.fOut = 'outgoingLight+=diffuseColor.rgb*uAmb*pow(1.-max(dot(normalize(vWn),normalize(cameraPosition-vWp)),0.),2.5)*.7;';
+  if (cls === 'fur') opt.fOut = 'outgoingLight+=diffuseColor.rgb*uAmb*pow(clamp(1.-dot(normalize(vWn),normalize(cameraPosition-vWp)),0.,1.),2.5)*.7;';
   cache.set(key, patch(m, opt)); return m;
 }
 export const uvScale = cls => (TABLE[cls] || [0, 1])[1];

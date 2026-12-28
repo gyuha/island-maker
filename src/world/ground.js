@@ -60,9 +60,9 @@ export class Ground {
         vec2 g=wv(p,.055,vec2(.010,.006))*.019*(1.-far*.5)+wv(p,.16,vec2(-.016,.012))*.013*(1.-far*.6)+wv(p,.52,vec2(.03,.025))*.012*(1.-far);g*=.8+.7*uRain;vec3 N=normalize(vec3(-g.x,.32+far*.25,-g.y));
         float sw=texture2D(uNoise,p*.012+uTime*.001).r;vec3 shal=vec3(.085,.400,.360),mid=vec3(.018,.195,.225),deep=vec3(.010,.070,.120);vec3 c=mix(shal,mid,smoothstep(.25,2.4,dep+(sw-.5)*1.2));c=mix(c,deep,smoothstep(2.2,6.2,dep+(sw-.5)*2.6));
         c*=(uAmb*1.05+uSunCol*.26*max(uSunDir.y,.15));c+=shal*uSunCol*.035*pow(max(dot(V,-normalize(uSunDir+N*.6)),0.),3.);
-        float F=.025+.72*pow(1.-max(dot(N,V),0.),4.6);vec3 R=reflect(-V,N);R.y=abs(R.y);c=mix(c,skyBase(R),clamp(F,0.,.82));
+        float F=.025+.72*pow(clamp(1.-dot(N,V),0.,1.),4.6);vec3 R=reflect(-V,N);R.y=abs(R.y);c=mix(c,skyBase(R),clamp(F,0.,.82));
         vec3 H=normalize(V+uSunDir);float sp=pow(max(dot(N,H),0.),420.)*2.2+pow(max(dot(N,H),0.),70.)*.10;c+=uSunCol*sp*(1.-uRain)*(1.-uNight*.65);
-        float n1=texture2D(uNoise,p*.10+uTime*.006).g,n2=texture2D(uNoise,p*.34-uTime*.011).r;float ph=sh*.62-uTime*.34+n1*2.4;float band=pow(.5+.5*sin(ph*3.14159),9.);float reach=smoothstep(4.6,.3,sh)*step(.0,dep);
+        float n1=texture2D(uNoise,p*.10+uTime*.006).g,n2=texture2D(uNoise,p*.34-uTime*.011).r;float ph=sh*.62-uTime*.34+n1*2.4;float band=pow(max(.5+.5*sin(ph*3.14159),0.),9.);float reach=smoothstep(4.6,.3,sh)*step(.0,dep);
         float fo=smoothstep(.46,.60,band*reach*.95+n2*.34);fo=max(fo,smoothstep(.17+.10*sin(uTime*.55+n1*7.),.02,dep)*smoothstep(.30,.55,n2+.12));fo*=smoothstep(.36,.52,n2+.16*reach+.10);fo=clamp(fo,0.,1.)*smoothstep(7.,1.,sh);
         fo=max(fo,smoothstep(.84,.92,n1*.55+n2*.55)*.22*smoothstep(3.,9.,sh)*(1.-far));vec3 foam=vec3(.86,.93,.95)*(uAmb*.95+uSunCol*.24*max(uSunDir.y,.2));c+=lampLight(vWp,N)*.35;
         float al=1.-exp(-dep*1.15);al=max(al*.97,F*.9);al=mix(al,1.,smoothstep(3.,6.,dep));c=mix(c,foam,fo*.92);al=max(al,fo*.92);if(dep<=.0)al=0.;
@@ -77,7 +77,7 @@ export class Ground {
         void main(){vec2 p=vWp.xz,uv=(p+${HALF.toFixed(1)})/${(CELL * N).toFixed(2)};float dep=vWp.y-texture2D(uHeight,uv+.5/${N}.-.5/${N}.).r;if(dep<.0)discard;vec2 f=vF;float sp=length(f);float t=uTime*.45,a=fract(t),b=fract(t+.5),k=abs(a*2.-1.);
         #define S(s) mix(texture2D(uNoise,p*s-f*a*s*1.6).rg,texture2D(uNoise,p*s+.37-f*b*s*1.6).rg,k)
         vec2 n=S(.55),n2=S(1.7);vec2 e=(n-.5)*.34+(n2-.5)*.22;e*=.35+min(sp,1.4)*.55;vec3 N=normalize(vec3(e.x,1.,e.y)+vN*vec3(1.,0.,1.)*.6);vec3 V=normalize(cameraPosition-vWp);
-        vec3 c=mix(vec3(.10,.36,.33),vec3(.025,.17,.21),smoothstep(.1,.8,dep))*(uAmb+uSunCol*.22);float F=.03+.70*pow(1.-max(dot(N,V),0.),4.);vec3 R=reflect(-V,N);R.y=abs(R.y);c=mix(c,skyBase(R),F);c+=uSunCol*pow(max(dot(N,normalize(V+uSunDir)),0.),300.)*1.6*(1.-uRain);
+        vec3 c=mix(vec3(.10,.36,.33),vec3(.025,.17,.21),smoothstep(.1,.8,dep))*(uAmb+uSunCol*.22);float F=.03+.70*pow(clamp(1.-dot(N,V),0.,1.),4.);vec3 R=reflect(-V,N);R.y=abs(R.y);c=mix(c,skyBase(R),F);c+=uSunCol*pow(max(dot(N,normalize(V+uSunDir)),0.),300.)*1.6*(1.-uRain);
         float steep=smoothstep(.985,.86,normalize(vN).y);float fo=smoothstep(.55,.72,n2.x*.6+n.y*.35+steep*.55+smoothstep(.10,.02,dep)*.14)*(.18+.82*max(steep,smoothstep(.9,1.8,sp)));c=mix(c,vec3(.88,.94,.96)*(uAmb+uSunCol*.2),clamp(fo,0.,1.)*.9);
         float ice=seasonAt(p).w;float ck=smoothstep(.03,.0,abs(texture2D(uNoise,p*.21).r-.5));c=mix(c,(vec3(.62,.76,.86)+ck*.2)*(uAmb*.85+uSunCol*.2),ice*(1.-steep)*.82);c+=lampLight(vWp,N)*.3;
         float al=max(clamp(1.-exp(-dep*4.6),0.,.94),max(fo*.9,F*.8))*smoothstep(0.,.05,dep);gl_FragColor=vec4(fogged(c,vWp),mix(al,.94,ice*.8*smoothstep(0.,.05,dep)));}`
