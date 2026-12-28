@@ -46,9 +46,11 @@ export class Mesher {
   }
   /** 격자 면: P(i,j)→[x,y,z], UV(i,j)→[u,v] */
   grid(cls, col, nu, nv, P, UV, flip = false) {
-    const b = this.bucket(cls), o = b.p.length / 3, pts = []; for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) { const q = P(i / nu, j / nv); pts.push(q); b.p.push(...q); b.u.push(...UV(i / nu, j / nv)); b.c.push(...col); }
+    const b = this.bucket(cls), o = b.p.length / 3, n0 = b.n.length, pts = []; for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) { const q = P(i / nu, j / nv); pts.push(q); b.p.push(...q); b.u.push(...UV(i / nu, j / nv)); b.c.push(...col); }
     const A = (i, j) => pts[Math.max(0, Math.min(nv, j)) * (nu + 1) + Math.max(0, Math.min(nu, i))], sg = flip ? -1 : 1;
     for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) { const a = A(i - 1, j), d = A(i + 1, j), e = A(i, j - 1), f = A(i, j + 1), u = [d[0] - a[0], d[1] - a[1], d[2] - a[2]], v = [f[0] - e[0], f[1] - e[1], f[2] - e[2]], n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], l = Math.hypot(...n) || 1; b.n.push(n[0] / l * sg, n[1] / l * sg, n[2] / l * sg); }
+    // 한 점으로 모인 줄(박공 꼭대기 등)은 법선을 못 구한다. 길이 0이면 셰이더에서 NaN이 되므로 옆줄 것을 빌린다
+    const w = (nu + 1) * 3, N = b.n; for (let k = n0; k < N.length; k += 3) if (Math.hypot(N[k], N[k + 1], N[k + 2]) < .5) { const q = k - n0 >= w ? k - w : k + w; for (let c = 0; c < 3; c++) N[k + c] = N[q + c]; }
     for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const k = o + j * (nu + 1) + i; if (flip) b.i.push(k, k + nu + 1, k + 1, k + 1, k + nu + 1, k + nu + 2); else b.i.push(k, k + 1, k + nu + 1, k + 1, k + nu + 2, k + nu + 1); }
   }
   build(lit) {

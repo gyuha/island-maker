@@ -9,7 +9,9 @@ export const G = {
   uLampP: { value: Array.from({ length: 12 }, () => new THREE.Vector4(0, -99, 0, 0)) }, uLampC: { value: Array.from({ length: 12 }, () => new THREE.Vector3()) },
   uNoise: { value: null }, uHeight: { value: null }, uShore: { value: null }, uMask: { value: null }, uBio: { value: null }
 };
-export const GLSL_COMMON = /* glsl */`
+// NaN·무한대 픽셀 하나가 블룸에서 검은 네모로 번진다. Direct3D 컴파일러가 비교식(x!=x, !(x<y))은 지워 버리므로 비트로 가른다
+export const GLSL_SANE = 'vec3 sane(vec3 c){return any(equal(floatBitsToUint(c)&uvec3(0x7f800000u),uvec3(0x7f800000u)))?vec3(.1):c;}';
+export const GLSL_COMMON = /* glsl */`${GLSL_SANE}
 uniform float uTime,uNight,uRain,uFogDen,uCloud;uniform vec4 uSeasonA,uSeasonB;uniform vec3 uWave,uSunDir,uSunCol,uSkyTop,uSkyHor,uSkySun,uAmb;uniform sampler2D uNoise;
 vec4 seasonAt(vec2 p){float n=texture2D(uNoise,p*.045).r*5.;return mix(uSeasonA,uSeasonB,smoothstep(1.5,-1.5,length(p-uWave.xy)+n-uWave.z));}
 vec3 skyBase(vec3 d){float h=max(d.y,0.);vec3 c=mix(uSkyHor,uSkyTop,1.-exp(-h*4.2));float s=max(dot(d,uSunDir),0.);c+=uSkySun*(pow(s,6.)*.22+pow(s,48.)*.45)*(1.-smoothstep(.0,.9,h)*.4);return c;}
